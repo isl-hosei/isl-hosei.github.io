@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-0700de40ede119ad64ca051f65c3603f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-335039b64256fc7a7cfe607548ca6750.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-0700de40ede119ad64ca051f65c3603f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-a16c97e445ea2dc5c1e677beee9a097c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-670d15cead312af1c8d179fd03609667.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-a16c97e445ea2dc5c1e677beee9a097c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -90,9 +90,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-name','listing-full','listing-core','listing-ccf','listing-ccfddl','listing-year','listing-link','listing-dates','listing-place','listing-timezone','listing-deadlines','listing-note',{ data: ['index'] },{ data: ['categories'] }],
+      valueNames: ['listing-name','listing-full','listing-field','listing-core','listing-ccf','listing-ccfddl','listing-year','listing-link','listing-dates','listing-place','listing-timezone','listing-deadlines','listing-note',{ data: ['index'] },{ data: ['categories'] }],
       
-      searchColumns: ["listing-name","listing-full","listing-core","listing-ccf","listing-ccfddl","listing-year","listing-link","listing-dates","listing-place","listing-timezone","listing-deadlines","listing-note"],
+      searchColumns: ["listing-name","listing-full","listing-field","listing-core","listing-ccf","listing-ccfddl","listing-year","listing-link","listing-dates","listing-place","listing-timezone","listing-deadlines","listing-note"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -414,6 +414,58 @@ window.Quarto = {
 <div id="listing-conferences" class="quarto-listing quarto-listing-container-custom">
 
 <div id="ddl">
+<div class="ddl-filters" hidden="">
+
+<div class="ddl-filter" role="group" aria-labelledby="ddl-filter-field">
+<span class="ddl-filter-label" id="ddl-filter-field">Field</span>
+<div class="ddl-filter-options">
+<button type="button" class="ddl-filter-btn" data-filter="field" data-value="" aria-pressed="true">All</button>
+
+<button type="button" class="ddl-filter-btn" data-filter="field" data-value="AI &amp; machine learning" aria-pressed="false">AI &amp; machine learning</button>
+
+<button type="button" class="ddl-filter-btn" data-filter="field" data-value="Planning &amp; scheduling" aria-pressed="false">Planning &amp; scheduling</button>
+
+<button type="button" class="ddl-filter-btn" data-filter="field" data-value="Evolutionary computation" aria-pressed="false">Evolutionary computation</button>
+
+<button type="button" class="ddl-filter-btn" data-filter="field" data-value="Industrial &amp; systems engineering" aria-pressed="false">Industrial &amp; systems engineering</button>
+
+</div>
+</div>
+
+<div class="ddl-filter" role="group" aria-labelledby="ddl-filter-core">
+<span class="ddl-filter-label" id="ddl-filter-core">CORE</span>
+<div class="ddl-filter-options">
+<button type="button" class="ddl-filter-btn" data-filter="core" data-value="" aria-pressed="true">All</button>
+
+<button type="button" class="ddl-filter-btn" data-filter="core" data-value="A*" aria-pressed="false">A*</button>
+
+<button type="button" class="ddl-filter-btn" data-filter="core" data-value="A" aria-pressed="false">A</button>
+
+<button type="button" class="ddl-filter-btn" data-filter="core" data-value="B" aria-pressed="false">B</button>
+
+</div>
+</div>
+
+<div class="ddl-filter" role="group" aria-labelledby="ddl-filter-ccf">
+<span class="ddl-filter-label" id="ddl-filter-ccf">CCF</span>
+<div class="ddl-filter-options">
+<button type="button" class="ddl-filter-btn" data-filter="ccf" data-value="" aria-pressed="true">All</button>
+
+<button type="button" class="ddl-filter-btn" data-filter="ccf" data-value="A" aria-pressed="false">A</button>
+
+<button type="button" class="ddl-filter-btn" data-filter="ccf" data-value="B" aria-pressed="false">B</button>
+
+<button type="button" class="ddl-filter-btn" data-filter="ccf" data-value="C" aria-pressed="false">C</button>
+
+</div>
+</div>
+
+<div class="ddl-filter">
+<label class="ddl-filter-label" for="ddl-search">Search</label>
+<input type="search" id="ddl-search" class="form-control form-control-sm ddl-search" placeholder="Name, e.g. GECCO" autocomplete="off">
+</div>
+<div class="ddl-status"><span class="ddl-status-text" aria-live="polite"></span><button type="button" class="ddl-clear" hidden="">Clear filters</button></div>
+</div>
 
 <section class="ddl-section" id="ddl-open">
 <h2 id="upcoming" class="anchored">Upcoming</h2>
@@ -424,7 +476,7 @@ window.Quarto = {
 
 <div class="ddl-list">
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="Planning &amp; scheduling" data-core="A*" data-ccf="B" data-name="icaps international conference on automated planning and scheduling">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -449,7 +501,7 @@ window.Quarto = {
 </div>
 </article>
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="AI &amp; machine learning" data-core="A*" data-ccf="B" data-name="aamas international conference on autonomous agents and multiagent systems">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -482,7 +534,7 @@ window.Quarto = {
 </div>
 </article>
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="AI &amp; machine learning" data-core="A*" data-ccf="B" data-name="ijcai international joint conference on artificial intelligence">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -507,7 +559,7 @@ window.Quarto = {
 </div>
 </article>
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="AI &amp; machine learning" data-core="A*" data-ccf="A" data-name="icml international conference on machine learning">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -532,7 +584,7 @@ window.Quarto = {
 </div>
 </article>
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="Evolutionary computation" data-core="A" data-ccf="C" data-name="gecco genetic and evolutionary computation conference">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -557,7 +609,7 @@ window.Quarto = {
 </div>
 </article>
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="Planning &amp; scheduling" data-core="" data-ccf="" data-name="iss international symposium on scheduling">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -579,7 +631,7 @@ window.Quarto = {
 </div>
 </article>
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="AI &amp; machine learning" data-core="B" data-ccf="C" data-name="ijcnn international joint conference on neural networks">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -602,7 +654,7 @@ window.Quarto = {
 </div>
 </article>
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="Evolutionary computation" data-core="B" data-ccf="C" data-name="ieee cec ieee congress on evolutionary computation">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -625,7 +677,7 @@ window.Quarto = {
 </div>
 </article>
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="Industrial &amp; systems engineering" data-core="" data-ccf="" data-name="ieee case ieee international conference on automation science and engineering">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -647,7 +699,7 @@ window.Quarto = {
 </div>
 </article>
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="AI &amp; machine learning" data-core="A" data-ccf="B" data-name="ecai european conference on artificial intelligence">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -682,7 +734,7 @@ window.Quarto = {
 
 <div class="ddl-list">
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="Planning &amp; scheduling" data-core="A" data-ccf="B" data-name="cp international conference on principles and practice of constraint programming">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -707,7 +759,7 @@ window.Quarto = {
 </div>
 </article>
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="Evolutionary computation" data-core="A" data-ccf="B" data-name="ppsn international conference on parallel problem solving from nature">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -730,7 +782,7 @@ window.Quarto = {
 </div>
 </article>
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="Industrial &amp; systems engineering" data-core="" data-ccf="" data-name="wsc winter simulation conference">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -753,7 +805,7 @@ window.Quarto = {
 </div>
 </article>
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="Industrial &amp; systems engineering" data-core="B" data-ccf="C" data-name="ieee smc ieee international conference on systems, man, and cybernetics">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -776,7 +828,7 @@ window.Quarto = {
 </div>
 </article>
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="AI &amp; machine learning" data-core="A*" data-ccf="A" data-name="neurips conference on neural information processing systems">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -801,7 +853,7 @@ window.Quarto = {
 </div>
 </article>
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="AI &amp; machine learning" data-core="B" data-ccf="C" data-name="iconip international conference on neural information processing">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -824,7 +876,7 @@ window.Quarto = {
 </div>
 </article>
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="AI &amp; machine learning" data-core="B" data-ccf="C" data-name="pricai pacific rim international conference on artificial intelligence">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -847,7 +899,7 @@ window.Quarto = {
 </div>
 </article>
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="AI &amp; machine learning" data-core="A*" data-ccf="A" data-name="aaai aaai conference on artificial intelligence">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -872,7 +924,7 @@ window.Quarto = {
 </div>
 </article>
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="Industrial &amp; systems engineering" data-core="" data-ccf="" data-name="ieee ieem ieee international conference on industrial engineering and engineering management">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -902,7 +954,7 @@ window.Quarto = {
 </div>
 </article>
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="AI &amp; machine learning" data-core="A*" data-ccf="A" data-name="iclr international conference on learning representations">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -927,7 +979,7 @@ window.Quarto = {
 </div>
 </article>
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="Evolutionary computation" data-core="B" data-ccf="" data-name="evocop european conference on evolutionary computation in combinatorial optimisation">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -950,7 +1002,7 @@ window.Quarto = {
 </div>
 </article>
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="Evolutionary computation" data-core="B" data-ccf="" data-name="evoapplications international conference on the applications of evolutionary computation">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -973,7 +1025,7 @@ window.Quarto = {
 </div>
 </article>
 
-<article class="ddl-item">
+<article class="ddl-item" data-field="Industrial &amp; systems engineering" data-core="" data-ccf="" data-name="apms international conference on advances in production management systems">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -1000,8 +1052,8 @@ window.Quarto = {
 
 </div>
 <script>
-// Re-sorts the list for the moment it is read; see the note at the top of
-// conferences.ejs. Mirrors the build-time ordering there.
+// Re-sorts the list for the moment it is read and runs the filter bar; see
+// the note at the top of conferences.ejs. Mirrors the build-time ordering there.
 (() => {
   const root = document.getElementById('ddl');
   if (!root) return;
@@ -1046,8 +1098,69 @@ window.Quarto = {
     (next !== null ? open : waiting).append(el);
   }
 
-  root.querySelector('#ddl-open .ddl-empty').hidden = open.children.length > 0;
-  root.querySelector('#ddl-waiting').hidden = waiting.children.length === 0;
+  // The filter bar. Within a row the choices add up (CORE A* and A shows
+  // both); across rows they narrow (a field and a rank must both match).
+  // "All" clears its row. Without JavaScript the bar stays hidden and every
+  // conference is listed.
+  const bar = root.querySelector('.ddl-filters');
+  const buttons = Array.from(bar.querySelectorAll('.ddl-filter-btn'));
+  const search = bar.querySelector('#ddl-search');
+  const status = bar.querySelector('.ddl-status-text');
+  const clear = bar.querySelector('.ddl-clear');
+  const empty = root.querySelector('#ddl-open .ddl-empty');
+  const waitingSection = root.querySelector('#ddl-waiting');
+  const total = entries.length;
+  const chosen = {};
+  for (const b of buttons) chosen[b.dataset.filter] = new Set();
+
+  const anyShown = (list) => Array.from(list.children).some((el) => !el.hidden);
+
+  const apply = () => {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    for (const { el } of entries) {
+      const ok = Object.keys(chosen).every((k) => !chosen[k].size || chosen[k].has(el.dataset[k])) &&
+        (!q || el.dataset.name.includes(q));
+      el.hidden = !ok;
+      if (ok) shown++;
+    }
+    for (const b of buttons) {
+      const set = chosen[b.dataset.filter];
+      b.setAttribute('aria-pressed', String(b.dataset.value ? set.has(b.dataset.value) : set.size === 0));
+    }
+    const active = q !== '' || Object.values(chosen).some((s) => s.size > 0);
+    empty.hidden = anyShown(open);
+    empty.querySelector('p').textContent = active && open.children.length
+      ? 'No upcoming deadline matches these filters.'
+      : 'None of the conferences below has a deadline coming up right now.';
+    waitingSection.hidden = !anyShown(waiting);
+    // String concatenation, not a template literal: Quarto's template engine
+    // (lodash) would fill in a dollar-brace placeholder itself at build time.
+    status.textContent = active ? 'Showing ' + shown + ' of ' + total + ' conferences.' : 'Showing all ' + total + ' conferences.';
+    clear.hidden = !active;
+  };
+
+  bar.addEventListener('click', (ev) => {
+    const b = ev.target.closest('.ddl-filter-btn');
+    if (b) {
+      const set = chosen[b.dataset.filter];
+      const v = b.dataset.value;
+      if (!v) set.clear();
+      else if (set.has(v)) set.delete(v);
+      else set.add(v);
+      apply();
+    } else if (ev.target.closest('.ddl-clear')) {
+      for (const s of Object.values(chosen)) s.clear();
+      search.value = '';
+      apply();
+      // The button has just hidden itself; keep focus in the bar
+      (buttons[0] || search).focus();
+    }
+  });
+  search.addEventListener('input', apply);
+
+  bar.hidden = false;
+  apply();
 })();
 </script>
 <div class="listing-no-matching d-none">No matching items</div>
