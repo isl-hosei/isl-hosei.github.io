@@ -22,11 +22,10 @@
 // Two shapes carry the whole site; see STYLE.md §4.
 //
 //   accent bar  marks structure   — section headings, banner titles, kickers
-//   chip        marks an attribute — job title, school year, category, award
+//   chip        marks an attribute — job title, category, award, rank
 //
-// Quarto generates some chips itself (listing categories, the description
-// field of a roster card), so its class names call this mixin rather than
-// getting a lookalike pill of their own.
+// Quarto generates some chips itself (listing categories), so its class names
+// call this mixin rather than getting a lookalike pill of their own.
 
 @mixin chip($fg: $accent) {
   display: inline-block;
@@ -584,8 +583,7 @@ main.content dl {
 }
 
 // Grid listing cards (research, blog) wrap a real link, so the lift reads as a
-// click affordance. The people roster opts out of it further down — those cards
-// have nowhere to go.
+// click affordance.
 .quarto-grid-item {
   transition: box-shadow 0.15s ease, transform 0.15s ease;
 
@@ -784,96 +782,97 @@ div.quarto-post {
   }
 }
 
-// --- People: student roster ------------------------------------------
-// These entries come from students.yml / former-members.yml and have no page
-// of their own, so Quarto wraps each card in `<a href="">` — a link that
-// silently reloads the page when clicked. Nothing here is clickable, so the
-// links are disabled and the card hover-lift removed rather than inviting it.
+// --- People: rosters -------------------------------------------------
+// Students and Former Members, both rendered by roster.ejs: one panel per
+// group (school year, or the year a cohort finished), each with a head count
+// and a plain list of names. Nobody here has a photo or a page of their own,
+// so there is nothing to put on a card and nothing to click.
 
-// Note the `listing-` prefix: Quarto renames the div id given in people.qmd
-// from `student-listing` to `listing-student-listing` when it renders.
-#listing-student-listing,
-#listing-former-members-listing {
-  .list.grid {
-    // Fill the row at whatever count fits, instead of a fixed 4 columns that
-    // strand one or two cards on a near-empty last row. 10.5rem lands 4 plates
-    // across the article column — note Quarto's root font-size is 17px, so
-    // that is ~179px, wide enough for the longest romaji name on one line.
-    // min() keeps a plate from overflowing a viewport narrower than the track.
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr));
-    gap: 0.75rem;
-  }
-
-  .g-col-1 {
-    grid-column: auto; // drop Bootstrap's fixed 12-column span
-  }
-
-  .quarto-grid-link {
-    pointer-events: none;
-    cursor: default;
-  }
-
-  .quarto-grid-item {
-    height: 100%;
-    background-color: $surface;
-    border: 1px solid $border-soft;
-    border-radius: 0.6rem;
-
-    // Nothing here is clickable, so nothing should behave as if it were
-    &:hover {
-      transform: none;
-      box-shadow: none;
-
-      .listing-title {
-        color: inherit;
-      }
-    }
-  }
-
-  .card-body {
-    padding: 0.85rem 1rem 0.95rem;
-  }
-
-  .listing-title {
-    margin: 0;
-    font-size: 0.98rem;
-    font-weight: 650;
-    line-height: 1.45;
-    color: $body-color;
-  }
-
-  .listing-subtitle {
-    margin-top: 0.1rem;
-    font-size: 0.8rem;
-    line-height: 1.5;
-    color: $muted-color;
-  }
-
-  // The year/grade, rendered as a chip rather than a third line of grey text
-  .listing-description {
-    margin-top: 0.55rem;
-
-    p {
-      @include chip;
-      max-width: none; // opt out of the 70ch reading measure
-    }
-  }
+.roster {
+  // Three panels across the article column, one per row on a phone.
+  // auto-fill rather than auto-fit keeps the tracks when there are fewer
+  // panels than that, so a lone cohort of former members lines up under the
+  // first student panel instead of stretching across the page. min() keeps a
+  // panel from overflowing a viewport narrower than the track.
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+  // No bottom margin: Quarto's listing wrapper already pads the bottom by 1em
+  margin: 1.5rem 0 0;
 }
 
-// Former members are archival — same plate, quieter
+// Same plate as the faculty card above
+.roster-group {
+  padding: 1rem 1.1rem;
+  border: 1px solid $border-soft;
+  border-radius: 0.75rem;
+  background-color: $surface;
+}
+
+// The group is a section heading one level below the h2, so it keeps the h3
+// accent bar. `main.content` is here only to outweigh Quarto's own
+// h3 margins.
+main.content h3.roster-year {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+}
+
+.roster-count {
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: $muted-color;
+}
+
+main.content .roster-list {
+  // One name per row while three panels share the article column; two across
+  // once a panel has the row to itself, which is what keeps the roster short
+  // on a phone. 7.25rem is ~123px at Quarto's 17px root: the longest romaji
+  // name takes ~115px, and two such columns still fit a 360px-wide phone.
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.25rem), 1fr));
+  gap: 0.6rem 0.75rem;
+  max-width: none; // opt out of the 70ch reading measure
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roster-member {
+  line-height: 1.45;
+}
+
+// Medium, not bold: every row is a name, so bold would emphasise all of them
+// and none. Size and colour already set the name apart from the romaji.
+.roster-name {
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: $body-color;
+}
+
+.roster-name-en {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: $muted-color;
+}
+
+// Former members are archival, so their panels are quieter: no fill, and the
+// names in a greyer ink.
+//
+// Note the `listing-` prefix: Quarto renames the div id given in people.qmd
+// from `former-members-listing` to `listing-former-members-listing` when it
+// renders.
 #listing-former-members-listing {
-  .quarto-grid-item {
+  .roster-group {
     background-color: transparent;
   }
 
-  .listing-title {
-    font-weight: 600;
+  .roster-name {
     color: $gray-700;
-  }
-
-  .listing-description p {
-    @include chip($muted-color);
   }
 }
 

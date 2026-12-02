@@ -1,0 +1,46 @@
+```{=html}
+<%
+/*
+  Listing template for both rosters on people.qmd: Students
+  (data/students.yml) and Former Members (data/former-members.yml). The
+  header of each file explains its fields.
+
+  Entries are grouped by `description` (the school year of a student, the
+  year and course a former member finished) into one panel each, with a head
+  count and a plain list of names, plus the romaji where `subtitle` gives it.
+  Quarto's own grid listing cannot group, and it draws a card per entry: with
+  no photos, that is a border around a couple of short lines of text, and the
+  group has to be read off each card in turn.
+
+  Panels follow the order in which each description first appears in the
+  YAML, and names keep their YAML order within a panel, so a new group (M2,
+  2026年度 学部) needs no change here.
+
+  The panels carry no ids. Two listings share the page, so ids made from a
+  counter would collide, and the h3 inside each panel already gives it its
+  place in the outline.
+*/
+const groups = [];
+items.forEach(function (item) {
+  const label = String(item.description == null ? '' : item.description).trim();
+  let group = groups.filter(function (g) { return g.label === label; })[0];
+  if (!group) {
+    group = { label: label, members: [] };
+    groups.push(group);
+  }
+  group.members.push(item);
+});
+%>
+<div class="roster">
+<% groups.forEach(function (group) { %>
+<section class="roster-group">
+<h3 class="no-anchor roster-year"><%= group.label %> <span class="roster-count"><%= group.members.length %><span class="visually-hidden">名</span></span></h3>
+<ul class="roster-list">
+<% group.members.forEach(function (member) { %>
+<li class="roster-member"><span class="roster-name"><%= member.title %></span><% if (member.subtitle) { %><span class="roster-name-en"><%= member.subtitle %></span><% } %></li>
+<% }); %>
+</ul>
+</section>
+<% }); %>
+</div>
+```

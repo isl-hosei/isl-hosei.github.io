@@ -1,20 +1,23 @@
 ---
 title: "People"
 title-block-banner: true
-# Grid listings paginate at 18 items by default. A roster should never split
+# Listings paginate by default (grids at 18 items). A roster should never split
 # across pages, so page-size is set well above any realistic headcount.
 listing:
+  # Both rosters are grouped (students by school year, former members by the
+  # year they finished), which the built-in grid cannot do; roster.ejs renders
+  # them instead, and keeps the order of the YAML.
   - id: student-listing
     contents:
       - data/students.yml
-    type: grid
-    grid-columns: 4
+    template: roster.ejs
+    sort: false
     page-size: 200
   - id: former-members-listing
     contents:
       - data/former-members.yml
-    type: grid
-    grid-columns: 4
+    template: roster.ejs
+    sort: false
     page-size: 200
 ---
 

@@ -1,3 +1,15 @@
+# Current students, rendered by roster.ejs into the Students section of
+# people.qmd. At graduation an entry moves to former-members.yml, whose header
+# says how.
+#
+#   title        name
+#   subtitle     name in romaji
+#   description  school year (M1, B4, B3 …). The page shows one panel per year,
+#                so spell a year the same way on every entry.
+#
+# The panels follow the order in which the years first appear in this file,
+# and the names within a panel follow the order here.
+
 - title: "馬 秋寧"
   subtitle: "Ma Qiuning"
   description: "M1"
@@ -12,15 +24,15 @@
 
 - title: "董 金果"
   subtitle: "Dong Jinguo"
-  description: "M1 (IIST)"
+  description: "M1"
 
 - title: "劉 潤野"
   subtitle: "Liu Runye"
-  description: "M1 (IIST)"
+  description: "M1"
 
 - title: "余 佳妮"
   subtitle: "Yu Jiani"
-  description: "M1 (IIST)"
+  description: "M1"
 
 # TODO: 2027年3月に下の B4 が卒業し，former-members.yml へ移すときに
 # join/b3/index.qmd へ「主な就職先（2026年度卒業）」を追加する．
@@ -47,7 +59,7 @@
 
 - title: "藤井 千晴"
   subtitle: "Chiharu Fujii"
-  description: "B4 (ゼミ長)"
+  description: "B4"
 
 - title: "藤牧 瑞輝"
   subtitle: "Mizuki Fujimaki"

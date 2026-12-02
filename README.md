@@ -16,7 +16,7 @@ quarto render    # build into _site/ (gitignored)
 | `_quarto.yml` | Site config: navbar, theme pairing, render list, OG/Twitter cards |
 | `*.qmd` (root) | Top-level pages. The path **is** the URL — `people.qmd` publishes to `/people.html` — so these have to stay at the root |
 | `news/`, `research/`, `join/` | Listing sections. One folder per entry, each with an `index.qmd`; the section's `_metadata.yml` sets shared front matter |
-| `data/` | YAML feeding the People page listings, and `conferences.yml` for the Conference Deadlines page (`conferences.qmd`, rendered by `conferences.ejs`; updated by hand, steps in its header). Not `_data/` — Quarto skips underscore-prefixed directories when resolving listing `contents:`, and the listings silently render empty |
+| `data/` | YAML feeding the People page listings (`students.yml` and `former-members.yml`, both rendered by `roster.ejs` as one panel per school year or cohort; their headers explain the fields), and `conferences.yml` for the Conference Deadlines page (`conferences.qmd`, rendered by `conferences.ejs`; updated by hand, steps in its header). Not `_data/` — Quarto skips underscore-prefixed directories when resolving listing `contents:`, and the listings silently render empty |
 | `scss/` | `custom.scss` (light) and `dark_custom.scss` (dark) set variables and both import `_shared.scss`, which holds every rule |
 | `footer.html` | Injected into every page via `include-after-body` |
 | `images/` | Site-wide assets, copied wholesale via `resources:`. Per-post images live next to their `index.qmd` |

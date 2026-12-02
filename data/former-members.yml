@@ -1,15 +1,28 @@
+# Former members, rendered by roster.ejs into the Former Members section of
+# people.qmd.
+#
+#   title        name
+#   subtitle     name in romaji (optional)
+#   description  the 年度 and course they finished, e.g. "2025年度 学部" or
+#                "2027年度 修士". The page shows one panel per value, so spell
+#                it the same way on every entry of a cohort.
+#
+# Newest cohort first: the panels follow the order in which each description
+# first appears in this file, and the names within a panel follow the order
+# here.
+#
+# When students graduate, move their entries here from students.yml, keeping
+# title and subtitle, and replace the school year in description with the
+# cohort.
+
 - title: "竹上 瑛貴"
-  subtitle: "2025年度"
-  description: "学部"
+  description: "2025年度 学部"
 
 - title: "久賀 菜千帆"
-  subtitle: "2025年度"
-  description: "学部"
+  description: "2025年度 学部"
 
 - title: "小槌 隆介"
-  subtitle: "2025年度"
-  description: "学部"
+  description: "2025年度 学部"
 
 - title: "佐藤 克海"
-  subtitle: "2025年度"
-  description: "学部 (ゼミ長)"
+  description: "2025年度 学部"
