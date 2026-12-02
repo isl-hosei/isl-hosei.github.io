@@ -27,6 +27,11 @@
 # 照合済み．ただし GECCO，IJCNN，IEEE CEC，ECAI の 4 件は公式サイトで締切時刻を
 # 確認できなかったので，ccfddl のとおり AoE として換算し，note にそう書いてある．
 # dates は ccfddl と同じく本会議の日程（workshop や tutorial を除く）．
+#
+# 2026-12-02 に手で追加（ccfddl になく CCF ランクもない会議）：ISS，IEEE CASE，
+# IEEE IEEM，APMS，WSC の 5 件．日程・締切は各公式サイトで確認した（APMS 2027 は
+# まだ CFP 未発表のため締切 TBD）．CORE ランクは公式ポータルが自動取得を拒否する
+# ため未確認で，載せていない．
 
 # --- 機械学習・AI -------------------------------------------------------------
 
@@ -288,3 +293,63 @@
   timezone: UTC-7
   deadlines:
     - paper: "2026-05-03 23:59:59"
+
+# --- スケジューリング・生産・自動化・シミュレーション -------------------------
+
+- name: ISS
+  full: International Symposium on Scheduling
+  year: 2027
+  link: https://www.scheduling.jp/iss/2027/
+  dates: July 10-12, 2027
+  place: Ibaraki, Osaka, Japan
+  timezone: JST
+  note: Held at the Osaka-Ibaraki Campus of Ritsumeikan University
+  deadlines:
+    - paper: "2027-01-31"
+
+- name: IEEE CASE
+  full: IEEE International Conference on Automation Science and Engineering
+  year: 2027
+  link: https://www.ieee-ras.org/conferences-workshops/fully-sponsored/case/
+  dates: August 23-27, 2027
+  place: Linz, Austria
+  timezone: AoE
+  note: Deadline time not confirmed; AoE assumed
+  deadlines:
+    - paper: "2027-03-01"
+
+- name: IEEE IEEM
+  full: IEEE International Conference on Industrial Engineering and Engineering Management
+  year: 2026
+  link: https://ieem.org/
+  dates: December 2-5, 2026
+  place: Singapore
+  timezone: AoE
+  note: Deadline time not confirmed; AoE assumed
+  deadlines:
+    - comment: Full paper (IEEE Xplore)
+      paper: "2026-07-01"
+    - comment: Abstract only (presentation)
+      abstract: "2026-08-01"
+
+- name: APMS
+  full: International Conference on Advances in Production Management Systems
+  year: 2027
+  dates: September 5-9, 2027
+  place: Edinburgh, UK
+  timezone: AoE
+  note: IFIP WG 5.7 conference; 2027 call for papers not yet released
+  deadlines:
+    - paper: "TBD"
+
+- name: WSC
+  full: Winter Simulation Conference
+  year: 2026
+  link: https://meetings.informs.org/wordpress/wsc2026/
+  dates: December 6-9, 2026
+  place: Glasgow, UK
+  timezone: AoE
+  note: Deadline time not confirmed; AoE assumed
+  deadlines:
+    - comment: Contributed papers
+      paper: "2026-04-12"
