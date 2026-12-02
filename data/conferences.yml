@@ -1,0 +1,290 @@
+# Conference Deadlines（conferences.qmd）のデータ．自動同期はせず，手で更新する．
+# 表示は conferences.ejs が作る．
+#
+# 1 項目 = 1 つの会議で，載せるのは最新の回だけ．並び順はページ側で締切順に
+# 並べ替えるので，このファイルでは分野ごとにまとめてある．
+#
+# 締切が過ぎた会議はページを開いた時点で自動的に「次回の締切は未発表」へ移る．
+# 次の回の CFP が出たら year / link / dates / place / timezone / deadlines を
+# 書き換え，最後に conferences.qmd の「Last updated」の日付を直す．
+#
+# 書き方
+# - 締切は CFP に書いてある日時とタイムゾーンをそのまま書く．日本時間への換算は
+#   ページ側で行う．日時は必ず引用符で囲む（"2027-01-25 23:59:59"）．
+#   時刻を省略すると 23:59:59 として扱う．
+# - timezone: AoE（= UTC-12），UTC-12，UTC+0，UTC-7，JST など．
+# - deadlines: abstract（概要），paper（本文）のどちらか一方だけでもよい．
+#   トラックが複数あるときは項目を分け，comment に名前を書く．
+#   日付が未定なら "TBD" と書く．
+# - core / ccf: ランク．どちらも，ないときは行ごと省略する．
+# - note: 補足（ページは英語のみなので英語で書く）．なければ省略する．
+# - ccfddl: https://github.com/ccfddl/ccf-deadlines の conference/<この値>.yml が
+#   元データ．更新するときはまずそこを見て，公式サイトで確かめる．
+#   ccfddl にない会議（国内会議など）は省略する．
+#
+# 2026-12-02 に ccfddl（コミット dcd74f16）から作成．このうち締切がまだ先の
+# 8 件（ICAPS，AAMAS，IJCAI，ICML，GECCO，IJCNN，IEEE CEC，ECAI）は公式サイトと
+# 照合済み．ただし GECCO，IJCNN，IEEE CEC，ECAI の 4 件は公式サイトで締切時刻を
+# 確認できなかったので，ccfddl のとおり AoE として換算し，note にそう書いてある．
+# dates は ccfddl と同じく本会議の日程（workshop や tutorial を除く）．
+
+# --- 機械学習・AI -------------------------------------------------------------
+
+- name: NeurIPS
+  full: Conference on Neural Information Processing Systems
+  core: "A*"
+  ccf: A
+  ccfddl: AI/nips
+  year: 2026
+  link: https://neurips.cc/Conferences/2026
+  dates: December 8-11, 2026
+  place: Sydney, Australia / Atlanta, USA / Paris, France
+  timezone: UTC+0
+  deadlines:
+    - abstract: "2026-05-05 11:59:59"
+      paper: "2026-05-07 11:59:59"
+
+- name: ICML
+  full: International Conference on Machine Learning
+  core: "A*"
+  ccf: A
+  ccfddl: AI/icml
+  year: 2027
+  link: https://icml.cc/Conferences/2027
+  dates: August 2-4, 2027
+  place: Rio de Janeiro, Brazil
+  timezone: AoE
+  deadlines:
+    - abstract: "2027-01-14 23:59:59"
+      paper: "2027-01-22 23:59:59"
+
+- name: ICLR
+  full: International Conference on Learning Representations
+  core: "A*"
+  ccf: A
+  ccfddl: AI/iclr
+  year: 2027
+  link: https://iclr.cc/Conferences/2027
+  dates: April 26-28, 2027
+  place: San Francisco, USA
+  timezone: AoE
+  deadlines:
+    - abstract: "2026-09-18 23:59:59"
+      paper: "2026-09-25 23:59:59"
+
+- name: AAAI
+  full: AAAI Conference on Artificial Intelligence
+  core: "A*"
+  ccf: A
+  ccfddl: AI/aaai
+  year: 2027
+  link: https://aaai.org/conference/aaai/aaai-27/
+  dates: February 16-23, 2027
+  place: Montréal, Canada
+  timezone: UTC-12
+  deadlines:
+    - abstract: "2026-07-21 23:59:59"
+      paper: "2026-07-28 23:59:59"
+
+- name: IJCAI
+  full: International Joint Conference on Artificial Intelligence
+  core: "A*"
+  ccf: B
+  ccfddl: AI/ijcai
+  year: 2027
+  link: https://2027.ijcai.org/
+  dates: August 7-13, 2027
+  place: Kyoto, Japan
+  timezone: AoE
+  deadlines:
+    - abstract: "2027-01-04 23:59:59"
+      paper: "2027-01-11 23:59:59"
+
+- name: ECAI
+  full: European Conference on Artificial Intelligence
+  core: A
+  ccf: B
+  ccfddl: AI/ecai
+  year: 2027
+  link: https://ecai2027.org/
+  dates: October 4-7, 2027
+  place: Athens, Greece
+  timezone: AoE
+  note: Deadline time not confirmed; AoE assumed
+  deadlines:
+    - paper: "2027-04-14 23:59:59"
+
+- name: AAMAS
+  full: International Conference on Autonomous Agents and Multiagent Systems
+  core: "A*"
+  ccf: B
+  ccfddl: AI/aamas
+  year: 2027
+  link: https://warwick.ac.uk/fac/sci/dcs/aamas2027/
+  dates: May 3-7, 2027
+  place: Hanoi, Vietnam
+  timezone: AoE
+  deadlines:
+    - comment: Main track
+      abstract: "2026-10-01 23:59:59"
+      paper: "2026-10-08 23:59:59"
+    - comment: AAAI fast track (AAAI-27 resubmissions only)
+      paper: "2026-12-11 23:59:59"
+
+# --- 計画・最適化 -------------------------------------------------------------
+
+- name: ICAPS
+  full: International Conference on Automated Planning and Scheduling
+  core: "A*"
+  ccf: B
+  ccfddl: AI/icaps
+  year: 2027
+  link: https://icaps27.icaps-conference.org/
+  dates: June 30 - July 2, 2027
+  place: Columbia, SC, USA
+  timezone: UTC-12
+  deadlines:
+    - abstract: "2026-12-07 23:59:59"
+      paper: "2026-12-14 23:59:59"
+
+- name: CP
+  full: International Conference on Principles and Practice of Constraint Programming
+  core: A
+  ccf: B
+  ccfddl: SE/cp
+  year: 2026
+  link: https://cp2026.a4cp.org/
+  dates: July 20-23, 2026
+  place: Lisbon, Portugal
+  timezone: AoE
+  deadlines:
+    - abstract: "2026-03-02 23:00:00"
+      paper: "2026-03-14 23:00:00"
+
+# --- 進化計算・メタヒューリスティクス -----------------------------------------
+
+- name: GECCO
+  full: Genetic and Evolutionary Computation Conference
+  core: A
+  ccf: C
+  ccfddl: AI/gecco
+  year: 2027
+  link: https://gecco-2027.sigevo.org/HomePage
+  dates: July 12-16, 2027
+  place: Kraków, Poland
+  timezone: AoE
+  note: Deadline time not confirmed; AoE assumed
+  deadlines:
+    - abstract: "2027-01-18 23:59:59"
+      paper: "2027-01-25 23:59:59"
+
+- name: IEEE CEC
+  full: IEEE Congress on Evolutionary Computation
+  core: B
+  ccf: C
+  ccfddl: AI/cec
+  year: 2027
+  link: https://ieeecec.org/2027
+  dates: July 25-28, 2027
+  place: Edinburgh, UK
+  timezone: UTC-12
+  note: Deadline time not confirmed; AoE assumed
+  deadlines:
+    - paper: "2027-02-28 23:59:59"
+
+- name: PPSN
+  full: International Conference on Parallel Problem Solving from Nature
+  core: A
+  ccf: B
+  ccfddl: AI/ppsn
+  year: 2026
+  link: https://ppsn2026.disi.unitn.it/
+  dates: August 31 - September 2, 2026
+  place: Trento, Italy
+  timezone: AoE
+  note: Held every two years (even years)
+  deadlines:
+    - paper: "2026-03-28 23:59:59"
+
+- name: EvoCOP
+  full: European Conference on Evolutionary Computation in Combinatorial Optimisation
+  core: B
+  ccfddl: AI/evocop
+  year: 2027
+  link: https://www.evostar.org/2027/evocop/
+  dates: March 31 - April 2, 2027
+  place: Mainz, Germany
+  timezone: AoE
+  note: Part of EvoStar
+  deadlines:
+    - paper: "2026-11-16 23:59:59"
+
+- name: EvoApplications
+  full: International Conference on the Applications of Evolutionary Computation
+  core: B
+  ccfddl: AI/evoapps
+  year: 2027
+  link: https://www.evostar.org/2027/evoapps/
+  dates: March 31 - April 2, 2027
+  place: Mainz, Germany
+  timezone: AoE
+  note: Part of EvoStar
+  deadlines:
+    - paper: "2026-11-16 23:59:59"
+
+# --- ニューラルネットワーク・アジア太平洋 -------------------------------------
+
+- name: IJCNN
+  full: International Joint Conference on Neural Networks
+  core: B
+  ccf: C
+  ccfddl: AI/ijcnn
+  year: 2027
+  link: https://ijcnn.org/2027
+  dates: June 14-18, 2027
+  place: Cape Town, South Africa
+  timezone: UTC-12
+  note: Deadline time not confirmed; AoE assumed
+  deadlines:
+    - paper: "2027-01-31 23:59:59"
+
+- name: ICONIP
+  full: International Conference on Neural Information Processing
+  core: B
+  ccf: C
+  ccfddl: AI/iconip
+  year: 2026
+  link: https://www.iconip2026.org/
+  dates: November 23-27, 2026
+  place: Melbourne, Australia
+  timezone: UTC-12
+  deadlines:
+    - paper: "2026-05-31 23:59:59"
+
+- name: PRICAI
+  full: Pacific Rim International Conference on Artificial Intelligence
+  core: B
+  ccf: C
+  ccfddl: AI/pricai
+  year: 2026
+  link: https://2026.pricai.org/
+  dates: November 18-20, 2026
+  place: Guangzhou, China
+  timezone: UTC-12
+  deadlines:
+    - paper: "2026-06-27 23:59:59"
+
+# --- システム -----------------------------------------------------------------
+
+- name: IEEE SMC
+  full: IEEE International Conference on Systems, Man, and Cybernetics
+  core: B
+  ccf: C
+  ccfddl: MX/smc
+  year: 2026
+  link: https://www.ieeesmc2026.org/
+  dates: October 4-7, 2026
+  place: Bellevue, USA
+  timezone: UTC-7
+  deadlines:
+    - paper: "2026-05-03 23:59:59"

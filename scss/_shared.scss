@@ -877,6 +877,161 @@ div.quarto-post {
   }
 }
 
+// --- Conference deadlines (conferences.qmd) --------------------------
+// Rendered by conferences.ejs. A dated list like the news feed rather than a
+// table: a table of five columns has no room on a phone, and the question the
+// page answers — how long is left — gets a column of its own up front.
+//
+// The script in conferences.ejs moves entries between the two sections when
+// the page loads, so nothing here may depend on an entry's position.
+
+.ddl-updated p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: $muted-color;
+}
+
+.ddl-aside p {
+  margin: 0 0 0.35rem;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: $muted-color;
+}
+
+.ddl-list {
+  margin-top: 1rem;
+  border-top: 1px solid $border-soft;
+}
+
+.ddl-item {
+  display: grid;
+  // Phones: name block with the countdown beside it, deadlines underneath
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "body count"
+    "times times";
+  gap: 0.75rem 1rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid $border-soft;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 6rem minmax(0, 1fr) auto;
+    grid-template-areas: "count body times";
+    gap: 0 1.6rem;
+  }
+}
+
+.ddl-count {
+  grid-area: count;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+
+  .ddl-count-num {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $body-color;
+  }
+
+  .ddl-count-unit {
+    font-size: 0.8rem;
+    color: $muted-color;
+  }
+}
+
+// Under a week to go: the one place the countdown takes the accent colour
+.ddl-item.is-soon .ddl-count-num {
+  color: $accent;
+}
+
+.ddl-body {
+  grid-area: body;
+  min-width: 0;
+}
+
+.ddl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+// h3 for the document outline, but it is an entry title, not a section
+// heading; `listing-title` on it keeps the accent bar off (see STYLE.md §4).
+h3.ddl-name {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 650;
+  line-height: 1.45;
+
+  a {
+    // Litera sets every link to 400, which would undo the weight above
+    font-weight: inherit;
+    color: $body-color;
+    text-decoration: none;
+
+    &:hover {
+      color: $primary;
+    }
+  }
+}
+
+.ddl-full {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: $body-color;
+}
+
+.ddl-meta,
+.ddl-note {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: $muted-color;
+}
+
+.ddl-times {
+  grid-area: times;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+
+.ddl-comment {
+  font-size: 0.76rem;
+  color: $muted-color;
+}
+
+.ddl-time {
+  display: flex;
+  gap: 0.75rem;
+  white-space: nowrap;
+  color: $body-color;
+
+  .ddl-label {
+    min-width: 4.5rem;
+    color: $muted-color;
+  }
+
+  &.is-next {
+    font-weight: 600;
+  }
+
+  &.is-passed {
+    color: $muted-color;
+    text-decoration: line-through;
+  }
+}
+
+// Everything in the second section has passed. Muted says so already; striking
+// through every date there would be noise, and they are kept to be read.
+#ddl-waiting .ddl-time.is-passed {
+  text-decoration: none;
+}
+
 // --- Blockquotes -----------------------------------------------------
 
 blockquote {

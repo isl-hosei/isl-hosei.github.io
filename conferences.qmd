@@ -1,0 +1,29 @@
+---
+title: "Conference Deadlines"
+title-block-banner: true
+lang: en
+# Not in the navbar: this is a working list for lab members, reached from the
+# foot of research.qmd. The data is data/conferences.yml, updated by hand —
+# its header says how — and conferences.ejs renders it.
+listing:
+  - id: conferences
+    contents:
+      - data/conferences.yml
+    template: conferences.ejs
+    # The template orders the entries itself, by the next deadline
+    sort: false
+    page-size: 200
+---
+
+Submission deadlines of major international conferences in our research areas: reinforcement learning, metaheuristics, and AI for optimization. All times are converted to Japan Standard Time (JST). Deadlines are often extended or changed, so always confirm them on the conference's official site before submitting.
+
+::: {.ddl-updated}
+Last updated: 2026-12-02
+:::
+
+:::{#conferences}
+:::
+
+## Sources
+
+Ranks are from the CORE rankings and the 2026 edition of the CCF (China Computer Federation) list of recommended conferences. Deadlines and other details are based on [ccfddl](https://github.com/ccfddl/ccf-deadlines) (MIT License); upcoming deadlines have also been checked against the official sites.

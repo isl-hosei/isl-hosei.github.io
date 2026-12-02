@@ -1,0 +1,207 @@
+```{=html}
+<%
+/*
+  Listing template for conferences.qmd. It renders data/conferences.yml, whose
+  header explains the fields.
+
+  The YAML stores each deadline the way its call for papers states it — a
+  wall-clock time plus the zone it is in — and this template converts it to
+  JST at build time.
+
+  Whether a deadline is still ahead depends on when the page is read, not when
+  it was built: the site is only rebuilt on a push, and the data is updated by
+  hand. So the script at the bottom sorts the entries again when the page
+  loads, moves any whose deadlines have all passed into the second section,
+  and fills in the countdown. The order computed here is what a reader without
+  JavaScript, and the search index, gets.
+*/
+const HOUR = 3600 * 1000;
+const JST = 9;
+const LABELS = { abstract: 'Abstract', paper: 'Paper' };
+const now = Date.now();
+
+// Hours east of UTC for a zone as ccfddl writes it (AoE, UTC, UTC-12,
+// UTC+5:30), plus JST for entries typed in by hand. null if unrecognised.
+function zoneOffset(tz) {
+  const zone = String(tz == null ? '' : tz).trim();
+  if (zone === 'AoE') return -12;
+  if (zone === 'JST') return JST;
+  const m = zone.match(/^UTC(?:([+-])(\d{1,2})(?::(\d{2}))?)?$/);
+  if (!m) return null;
+  if (!m[1]) return 0;
+  const hours = Number(m[2]) + Number(m[3] || 0) / 60;
+  return m[1] === '-' ? -hours : hours;
+}
+
+// Epoch milliseconds of a deadline, or null for "TBD" and anything unreadable.
+function epoch(value, offset) {
+  if (value == null || offset == null) return null;
+  let p;
+  if (value instanceof Date) {
+    // An unquoted YAML timestamp arrives already parsed, read as UTC: its UTC
+    // fields are the wall-clock time that was written. A bare date comes out
+    // as midnight, which is taken to mean the end of that day.
+    p = [value.getUTCFullYear(), value.getUTCMonth() + 1, value.getUTCDate(),
+         value.getUTCHours(), value.getUTCMinutes(), value.getUTCSeconds()];
+    if (p[3] === 0 && p[4] === 0 && p[5] === 0) p = p.slice(0, 3).concat([23, 59, 59]);
+  } else {
+    const m = String(value).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+    if (!m) return null;
+    p = m[4] === undefined
+      ? [m[1], m[2], m[3], 23, 59, 59].map(Number)
+      : [m[1], m[2], m[3], m[4], m[5], m[6] || 0].map(Number);
+  }
+  return Date.UTC(p[0], p[1] - 1, p[2], p[3], p[4], p[5]) - offset * HOUR;
+}
+
+function pad(n) {
+  return String(n).padStart(2, '0');
+}
+
+// The wall-clock time of an instant in the zone `offset` hours east of UTC.
+function wallClock(ms, offset, seconds) {
+  const d = new Date(ms + offset * HOUR);
+  return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()) +
+    ' ' + pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()) + (seconds ? ':' + pad(d.getUTCSeconds()) : '');
+}
+
+// Shared with the script below: a conference whose deadlines have all passed
+// is ordered by the anniversary of its last one, as a guess at when the next
+// call is due.
+function anniversary(ms) {
+  const d = new Date(ms);
+  while (d.getTime() <= now) d.setUTCFullYear(d.getUTCFullYear() + 1);
+  return d.getTime();
+}
+
+const entries = items.map(function (item) {
+  const offset = zoneOffset(item.timezone);
+  const groups = (item.deadlines || []).map(function (g) {
+    const times = Object.keys(LABELS).filter(function (k) { return g[k] != null && g[k] !== ''; }).map(function (k) {
+      return { label: LABELS[k], ms: epoch(g[k], offset) };
+    });
+    return { comment: g.comment, times: times };
+  });
+  const known = [];
+  groups.forEach(function (g) { g.times.forEach(function (t) { if (t.ms != null) known.push(t.ms); }); });
+  const future = known.filter(function (ms) { return ms > now; });
+  const next = future.length ? Math.min.apply(null, future) : null;
+  const key = next != null ? next : known.length ? anniversary(Math.max.apply(null, known)) : Infinity;
+  return { item: item, offset: offset, groups: groups, next: next, key: key };
+});
+entries.sort(function (a, b) { return a.key === b.key ? 0 : a.key < b.key ? -1 : 1; });
+
+const sections = [
+  {
+    id: 'ddl-open',
+    anchor: 'upcoming',
+    heading: 'Upcoming',
+    entries: entries.filter(function (e) { return e.next != null; }),
+  },
+  {
+    id: 'ddl-waiting',
+    anchor: 'not-yet-announced',
+    heading: 'Next deadline not yet announced',
+    entries: entries.filter(function (e) { return e.next == null; }),
+  },
+];
+%>
+<div id="ddl">
+<% for (const section of sections) { %>
+<section class="ddl-section" id="<%= section.id %>"<%= section.id === 'ddl-waiting' && !section.entries.length ? ' hidden' : '' %>>
+<h2 id="<%= section.anchor %>"><%= section.heading %></h2>
+<% if (section.id === 'ddl-open') { %>
+<div class="ddl-aside ddl-empty"<%= section.entries.length ? ' hidden' : '' %>>
+<p>None of the conferences below has a deadline coming up right now.</p>
+</div>
+<% } else { %>
+<div class="ddl-aside">
+<p>The latest deadlines have passed. They are kept here as a guide to when the next call is likely.</p>
+</div>
+<% } %>
+<div class="ddl-list">
+<% for (const e of section.entries) { const item = e.item; %>
+<article class="ddl-item">
+<div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
+<div class="ddl-body">
+<div class="ddl-head">
+<h3 class="no-anchor listing-title ddl-name"><% if (item.link) { %><a href="<%= item.link %>" target="_blank" rel="noopener noreferrer"><%= item.name %> <%= item.year %></a><% } else { %><%= item.name %> <%= item.year %><% } %></h3>
+<% if (item.core) { %><span class="chip">CORE <%= item.core %></span><% } %>
+<% if (item.ccf) { %><span class="chip">CCF <%= item.ccf %></span><% } %>
+</div>
+<% if (item.full) { %><div class="ddl-full"><%= item.full %></div><% } %>
+<div class="ddl-meta"><%= [item.dates, item.place].filter(Boolean).join(' · ') %></div>
+<% if (item.note) { %><div class="ddl-note"><%= item.note %></div><% } %>
+</div>
+<div class="ddl-times">
+<% for (const g of e.groups) { %>
+<div class="ddl-group">
+<% if (g.comment) { %><div class="ddl-comment"><%= g.comment %></div><% } %>
+<% for (const t of g.times) { %>
+<% if (t.ms == null) { %>
+<div class="ddl-time"><span class="ddl-label"><%= t.label %></span><span>TBD</span></div>
+<% } else { %>
+<div class="ddl-time<%= t.ms <= now ? ' is-passed' : '' %><%= t.ms === e.next ? ' is-next' : '' %>" data-ms="<%= t.ms %>"><span class="ddl-label"><%= t.label %></span><time datetime="<%= wallClock(t.ms, JST, true).replace(' ', 'T') %>+09:00" title="<%= item.timezone %> <%= wallClock(t.ms, e.offset) %>"><%= wallClock(t.ms, JST) %></time></div>
+<% } %>
+<% } %>
+</div>
+<% } %>
+</div>
+</article>
+<% } %>
+</div>
+</section>
+<% } %>
+</div>
+<script>
+// Re-sorts the list for the moment it is read; see the note at the top of
+// conferences.ejs. Mirrors the build-time ordering there.
+(() => {
+  const root = document.getElementById('ddl');
+  if (!root) return;
+  const DAY = 864e5;
+  const HOUR = 36e5;
+  const now = Date.now();
+  const open = root.querySelector('#ddl-open .ddl-list');
+  const waiting = root.querySelector('#ddl-waiting .ddl-list');
+  const anniversary = (ms) => {
+    const d = new Date(ms);
+    while (d.getTime() <= now) d.setUTCFullYear(d.getUTCFullYear() + 1);
+    return d.getTime();
+  };
+
+  const entries = Array.from(root.querySelectorAll('.ddl-item'), (el) => {
+    const times = Array.from(el.querySelectorAll('.ddl-time[data-ms]'));
+    const ms = times.map((t) => Number(t.dataset.ms));
+    const future = ms.filter((x) => x > now);
+    const next = future.length ? Math.min(...future) : null;
+    times.forEach((t, i) => {
+      t.classList.toggle('is-passed', ms[i] <= now);
+      t.classList.toggle('is-next', ms[i] === next);
+    });
+    const key = next !== null ? next : ms.length ? anniversary(Math.max(...ms)) : Infinity;
+    return { el, next, key };
+  });
+  entries.sort((a, b) => (a.key === b.key ? 0 : a.key < b.key ? -1 : 1));
+
+  for (const { el, next } of entries) {
+    const num = el.querySelector('.ddl-count-num');
+    const unit = el.querySelector('.ddl-count-unit');
+    if (next === null) {
+      num.textContent = '';
+      unit.textContent = '';
+    } else {
+      const left = next - now;
+      const [n, u] = left >= DAY ? [Math.floor(left / DAY), 'day'] : left >= HOUR ? [Math.floor(left / HOUR), 'hour'] : ['<1', 'hour'];
+      num.textContent = n;
+      unit.textContent = n === 1 || n === '<1' ? u : u + 's';
+    }
+    el.classList.toggle('is-soon', next !== null && next - now < 7 * DAY);
+    (next !== null ? open : waiting).append(el);
+  }
+
+  root.querySelector('#ddl-open .ddl-empty').hidden = open.children.length > 0;
+  root.querySelector('#ddl-waiting').hidden = waiting.children.length === 0;
+})();
+</script>
+```
