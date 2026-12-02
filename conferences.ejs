@@ -14,6 +14,10 @@
   loads, moves any whose deadlines have all passed into the second section,
   and fills in the countdown. The order computed here is what a reader without
   JavaScript, and the search index, gets.
+
+  The same script runs the filter bar (field, CORE, CCF, name). The bar is
+  built here from the values in the data but stays hidden until the script
+  shows it, so without JavaScript there are no buttons that do nothing.
 */
 const HOUR = 3600 * 1000;
 const JST = 9;
@@ -105,8 +109,53 @@ const sections = [
     entries: entries.filter(function (e) { return e.next == null; }),
   },
 ];
+
+// The filter bar. Each row offers only the values that occur in the data:
+// fields in the order they first appear in the YAML, ranks best first.
+const RANK_ORDER = ['A*', 'A', 'B', 'C'];
+
+function value(item, key) {
+  return item[key] == null ? '' : String(item[key]).trim();
+}
+
+function distinct(key, order) {
+  const values = [];
+  items.forEach(function (item) {
+    const v = value(item, key);
+    if (v && values.indexOf(v) < 0) values.push(v);
+  });
+  if (order) {
+    const rank = function (v) { const i = order.indexOf(v); return i < 0 ? order.length : i; };
+    values.sort(function (a, b) { return rank(a) - rank(b); });
+  }
+  return values;
+}
+
+const filters = [
+  { key: 'field', label: 'Field', values: distinct('field') },
+  { key: 'core', label: 'CORE', values: distinct('core', RANK_ORDER) },
+  { key: 'ccf', label: 'CCF', values: distinct('ccf', RANK_ORDER) },
+].filter(function (f) { return f.values.length; });
 %>
 <div id="ddl">
+<div class="ddl-filters" hidden>
+<% for (const f of filters) { %>
+<div class="ddl-filter" role="group" aria-labelledby="ddl-filter-<%= f.key %>">
+<span class="ddl-filter-label" id="ddl-filter-<%= f.key %>"><%= f.label %></span>
+<div class="ddl-filter-options">
+<button type="button" class="ddl-filter-btn" data-filter="<%= f.key %>" data-value="" aria-pressed="true">All</button>
+<% for (const v of f.values) { %>
+<button type="button" class="ddl-filter-btn" data-filter="<%= f.key %>" data-value="<%= v %>" aria-pressed="false"><%= v %></button>
+<% } %>
+</div>
+</div>
+<% } %>
+<div class="ddl-filter">
+<label class="ddl-filter-label" for="ddl-search">Search</label>
+<input type="search" id="ddl-search" class="form-control form-control-sm ddl-search" placeholder="Name, e.g. GECCO" autocomplete="off">
+</div>
+<div class="ddl-status"><span class="ddl-status-text" aria-live="polite"></span><button type="button" class="ddl-clear" hidden>Clear filters</button></div>
+</div>
 <% for (const section of sections) { %>
 <section class="ddl-section" id="<%= section.id %>"<%= section.id === 'ddl-waiting' && !section.entries.length ? ' hidden' : '' %>>
 <h2 id="<%= section.anchor %>"><%= section.heading %></h2>
@@ -121,7 +170,7 @@ const sections = [
 <% } %>
 <div class="ddl-list">
 <% for (const e of section.entries) { const item = e.item; %>
-<article class="ddl-item">
+<article class="ddl-item" data-field="<%= value(item, 'field') %>" data-core="<%= value(item, 'core') %>" data-ccf="<%= value(item, 'ccf') %>" data-name="<%= [item.name, item.full].filter(Boolean).join(' ').toLowerCase() %>">
 <div class="ddl-count"><span class="ddl-count-num"></span> <span class="ddl-count-unit"></span></div>
 <div class="ddl-body">
 <div class="ddl-head">
@@ -154,8 +203,8 @@ const sections = [
 <% } %>
 </div>
 <script>
-// Re-sorts the list for the moment it is read; see the note at the top of
-// conferences.ejs. Mirrors the build-time ordering there.
+// Re-sorts the list for the moment it is read and runs the filter bar; see
+// the note at the top of conferences.ejs. Mirrors the build-time ordering there.
 (() => {
   const root = document.getElementById('ddl');
   if (!root) return;
@@ -200,8 +249,69 @@ const sections = [
     (next !== null ? open : waiting).append(el);
   }
 
-  root.querySelector('#ddl-open .ddl-empty').hidden = open.children.length > 0;
-  root.querySelector('#ddl-waiting').hidden = waiting.children.length === 0;
+  // The filter bar. Within a row the choices add up (CORE A* and A shows
+  // both); across rows they narrow (a field and a rank must both match).
+  // "All" clears its row. Without JavaScript the bar stays hidden and every
+  // conference is listed.
+  const bar = root.querySelector('.ddl-filters');
+  const buttons = Array.from(bar.querySelectorAll('.ddl-filter-btn'));
+  const search = bar.querySelector('#ddl-search');
+  const status = bar.querySelector('.ddl-status-text');
+  const clear = bar.querySelector('.ddl-clear');
+  const empty = root.querySelector('#ddl-open .ddl-empty');
+  const waitingSection = root.querySelector('#ddl-waiting');
+  const total = entries.length;
+  const chosen = {};
+  for (const b of buttons) chosen[b.dataset.filter] = new Set();
+
+  const anyShown = (list) => Array.from(list.children).some((el) => !el.hidden);
+
+  const apply = () => {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    for (const { el } of entries) {
+      const ok = Object.keys(chosen).every((k) => !chosen[k].size || chosen[k].has(el.dataset[k])) &&
+        (!q || el.dataset.name.includes(q));
+      el.hidden = !ok;
+      if (ok) shown++;
+    }
+    for (const b of buttons) {
+      const set = chosen[b.dataset.filter];
+      b.setAttribute('aria-pressed', String(b.dataset.value ? set.has(b.dataset.value) : set.size === 0));
+    }
+    const active = q !== '' || Object.values(chosen).some((s) => s.size > 0);
+    empty.hidden = anyShown(open);
+    empty.querySelector('p').textContent = active && open.children.length
+      ? 'No upcoming deadline matches these filters.'
+      : 'None of the conferences below has a deadline coming up right now.';
+    waitingSection.hidden = !anyShown(waiting);
+    // String concatenation, not a template literal: Quarto's template engine
+    // (lodash) would fill in a dollar-brace placeholder itself at build time.
+    status.textContent = active ? 'Showing ' + shown + ' of ' + total + ' conferences.' : 'Showing all ' + total + ' conferences.';
+    clear.hidden = !active;
+  };
+
+  bar.addEventListener('click', (ev) => {
+    const b = ev.target.closest('.ddl-filter-btn');
+    if (b) {
+      const set = chosen[b.dataset.filter];
+      const v = b.dataset.value;
+      if (!v) set.clear();
+      else if (set.has(v)) set.delete(v);
+      else set.add(v);
+      apply();
+    } else if (ev.target.closest('.ddl-clear')) {
+      for (const s of Object.values(chosen)) s.clear();
+      search.value = '';
+      apply();
+      // The button has just hidden itself; keep focus in the bar
+      (buttons[0] || search).focus();
+    }
+  });
+  search.addEventListener('input', apply);
+
+  bar.hidden = false;
+  apply();
 })();
 </script>
 ```

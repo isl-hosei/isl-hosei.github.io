@@ -16,7 +16,13 @@
 # - deadlines: abstract（概要），paper（本文）のどちらか一方だけでもよい．
 #   トラックが複数あるときは項目を分け，comment に名前を書く．
 #   日付が未定なら "TBD" と書く．
-# - core / ccf: ランク．どちらも，ないときは行ごと省略する．
+# - field: 分野．ページ上部の絞り込みボタンになる（英語）．今ある値は
+#   AI & machine learning / Planning & scheduling / Evolutionary computation /
+#   Industrial & systems engineering の 4 つで，ボタンはこのファイルに最初に
+#   出てきた順に並ぶ．綴りが 1 文字でも違うと別の分野として新しいボタンが
+#   できるので，既存の値をコピーして使う．
+# - core / ccf: ランク．どちらも，ないときは行ごと省略する．絞り込みボタンには
+#   このファイルに実際にあるランクだけが出る．
 # - note: 補足（ページは英語のみなので英語で書く）．なければ省略する．
 # - ccfddl: https://github.com/ccfddl/ccf-deadlines の conference/<この値>.yml が
 #   元データ．更新するときはまずそこを見て，公式サイトで確かめる．
@@ -37,6 +43,7 @@
 
 - name: NeurIPS
   full: Conference on Neural Information Processing Systems
+  field: AI & machine learning
   core: "A*"
   ccf: A
   ccfddl: AI/nips
@@ -51,6 +58,7 @@
 
 - name: ICML
   full: International Conference on Machine Learning
+  field: AI & machine learning
   core: "A*"
   ccf: A
   ccfddl: AI/icml
@@ -65,6 +73,7 @@
 
 - name: ICLR
   full: International Conference on Learning Representations
+  field: AI & machine learning
   core: "A*"
   ccf: A
   ccfddl: AI/iclr
@@ -79,6 +88,7 @@
 
 - name: AAAI
   full: AAAI Conference on Artificial Intelligence
+  field: AI & machine learning
   core: "A*"
   ccf: A
   ccfddl: AI/aaai
@@ -93,6 +103,7 @@
 
 - name: IJCAI
   full: International Joint Conference on Artificial Intelligence
+  field: AI & machine learning
   core: "A*"
   ccf: B
   ccfddl: AI/ijcai
@@ -107,6 +118,7 @@
 
 - name: ECAI
   full: European Conference on Artificial Intelligence
+  field: AI & machine learning
   core: A
   ccf: B
   ccfddl: AI/ecai
@@ -121,6 +133,7 @@
 
 - name: AAMAS
   full: International Conference on Autonomous Agents and Multiagent Systems
+  field: AI & machine learning
   core: "A*"
   ccf: B
   ccfddl: AI/aamas
@@ -140,6 +153,7 @@
 
 - name: ICAPS
   full: International Conference on Automated Planning and Scheduling
+  field: Planning & scheduling
   core: "A*"
   ccf: B
   ccfddl: AI/icaps
@@ -154,6 +168,7 @@
 
 - name: CP
   full: International Conference on Principles and Practice of Constraint Programming
+  field: Planning & scheduling
   core: A
   ccf: B
   ccfddl: SE/cp
@@ -170,6 +185,7 @@
 
 - name: GECCO
   full: Genetic and Evolutionary Computation Conference
+  field: Evolutionary computation
   core: A
   ccf: C
   ccfddl: AI/gecco
@@ -185,6 +201,7 @@
 
 - name: IEEE CEC
   full: IEEE Congress on Evolutionary Computation
+  field: Evolutionary computation
   core: B
   ccf: C
   ccfddl: AI/cec
@@ -199,6 +216,7 @@
 
 - name: PPSN
   full: International Conference on Parallel Problem Solving from Nature
+  field: Evolutionary computation
   core: A
   ccf: B
   ccfddl: AI/ppsn
@@ -213,6 +231,7 @@
 
 - name: EvoCOP
   full: European Conference on Evolutionary Computation in Combinatorial Optimisation
+  field: Evolutionary computation
   core: B
   ccfddl: AI/evocop
   year: 2027
@@ -226,6 +245,7 @@
 
 - name: EvoApplications
   full: International Conference on the Applications of Evolutionary Computation
+  field: Evolutionary computation
   core: B
   ccfddl: AI/evoapps
   year: 2027
@@ -241,6 +261,7 @@
 
 - name: IJCNN
   full: International Joint Conference on Neural Networks
+  field: AI & machine learning
   core: B
   ccf: C
   ccfddl: AI/ijcnn
@@ -255,6 +276,7 @@
 
 - name: ICONIP
   full: International Conference on Neural Information Processing
+  field: AI & machine learning
   core: B
   ccf: C
   ccfddl: AI/iconip
@@ -268,6 +290,7 @@
 
 - name: PRICAI
   full: Pacific Rim International Conference on Artificial Intelligence
+  field: AI & machine learning
   core: B
   ccf: C
   ccfddl: AI/pricai
@@ -283,6 +306,7 @@
 
 - name: IEEE SMC
   full: IEEE International Conference on Systems, Man, and Cybernetics
+  field: Industrial & systems engineering
   core: B
   ccf: C
   ccfddl: MX/smc
@@ -298,6 +322,7 @@
 
 - name: ISS
   full: International Symposium on Scheduling
+  field: Planning & scheduling
   year: 2027
   link: https://www.scheduling.jp/iss/2027/
   dates: July 10-12, 2027
@@ -309,6 +334,7 @@
 
 - name: IEEE CASE
   full: IEEE International Conference on Automation Science and Engineering
+  field: Industrial & systems engineering
   year: 2027
   link: https://www.ieee-ras.org/conferences-workshops/fully-sponsored/case/
   dates: August 23-27, 2027
@@ -320,6 +346,7 @@
 
 - name: IEEE IEEM
   full: IEEE International Conference on Industrial Engineering and Engineering Management
+  field: Industrial & systems engineering
   year: 2026
   link: https://ieem.org/
   dates: December 2-5, 2026
@@ -334,6 +361,7 @@
 
 - name: APMS
   full: International Conference on Advances in Production Management Systems
+  field: Industrial & systems engineering
   year: 2027
   dates: September 5-9, 2027
   place: Edinburgh, UK
@@ -344,6 +372,7 @@
 
 - name: WSC
   full: Winter Simulation Conference
+  field: Industrial & systems engineering
   year: 2026
   link: https://meetings.informs.org/wordpress/wsc2026/
   dates: December 6-9, 2026
