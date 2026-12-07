@@ -287,17 +287,17 @@
     "text": "研究室メンバーが論文・学会発表・学位論文の準備に使う資料をまとめています．\nMaterials that lab members use when preparing papers, presentations and theses."
   },
   {
+    "objectID": "resources.html#学位論文",
+    "href": "resources.html#学位論文",
+    "title": "Resources",
+    "section": "学位論文",
+    "text": "学位論文\n\n\n卒業論文テンプレート\n卒業論文の LaTeX テンプレート（Overleaf）．\n論文概要テンプレート\n論文概要の LaTeX テンプレート（Overleaf）．\n卒論審査会スライドテンプレート\n卒論審査会の発表スライドの LaTeX テンプレート（Overleaf）．\nこれまでの学位論文\n研究室でこれまでに書かれた学位論文の一覧．"
+  },
+  {
     "objectID": "resources.html#論文学会発表-papers-and-presentations",
     "href": "resources.html#論文学会発表-papers-and-presentations",
     "title": "Resources",
     "section": "論文・学会発表 | Papers and Presentations",
     "text": "論文・学会発表 | Papers and Presentations\n\n所属表記 | Affiliation\n論文・学会発表の著者情報に書く住所と所属の表記．\nThe address and affiliation to use in the author block of papers and presentations.\n学会締切 | Conference Deadlines\n研究分野の主要な国際会議の投稿締切（日本時間）．\nSubmission deadlines of major international conferences in our research areas, in JST."
-  },
-  {
-    "objectID": "resources.html#学位論文-theses",
-    "href": "resources.html#学位論文-theses",
-    "title": "Resources",
-    "section": "学位論文 | Theses",
-    "text": "学位論文 | Theses\n\n\n学位論文テンプレート | Thesis Template 準備中\n学位論文の LaTeX テンプレート（Overleaf）．\nLaTeX template for theses, on Overleaf. Coming soon.\nこれまでの学位論文 | Past Theses\n研究室でこれまでに書かれた学位論文の一覧．\nTitles of theses written in the lab so far (in Japanese)."
   }
 ]
