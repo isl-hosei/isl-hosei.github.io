@@ -14,151 +14,74 @@
     "text": "クラスタリングによるLIMEの精度向上と安定化，佐藤克海 優秀論文賞受賞\n深層強化学習を用いた交通信号制御に関する研究，久賀菜千帆\n機械学習を用いたサッカーJ1リーグの試合結果予測，小槌陽介，竹上瑛貴"
   },
   {
-    "objectID": "research/RL/index.html",
-    "href": "research/RL/index.html",
-    "title": "Reinforcement Learning",
+    "objectID": "research/SCM/index.html",
+    "href": "research/SCM/index.html",
+    "title": "Supply Chain Management",
     "section": "",
-    "text": "需要や環境が時間とともに変化する状況では，一度きりの最適化ではなく，状態に応じて意思決定を繰り返す必要があります．強化学習は，環境との相互作用を通じてこのような逐次的意思決定の方策を獲得する枠組みです．\n当研究室では，在庫管理や交通信号制御などを対象に，深層強化学習を用いた方策の設計と，その挙動の解釈に取り組んでいます．\nWhen demand and the environment change over time, a single one-shot optimization is not enough: decisions have to be made repeatedly in response to the current state. Reinforcement learning acquires policies for such sequential decision-making through interaction with the environment.\nWe apply deep reinforcement learning to problems such as inventory management and traffic signal control, and study how to interpret the behavior of the learned policies."
+    "text": "サプライチェーンでは，調達・生産・在庫・輸送の意思決定が互いに影響し合うため，個別に最適化しても全体として良い結果が得られるとは限りません．需要の不確実性や供給の途絶に対する頑健性も同時に考慮する必要があります．\n当研究室では，多期間・多目的の数理計画モデルやシミュレーションを用いて，サプライチェーン全体を対象とした意思決定支援手法を研究しています．\nIn a supply chain, decisions about procurement, production, inventory and transportation interact with one another, so optimizing each in isolation does not necessarily produce a good outcome overall. Robustness against demand uncertainty and supply disruption has to be considered at the same time.\nWe study decision-support methods for the supply chain as a whole, using multi-period, multi-objective mathematical programming models and simulation."
   },
   {
-    "objectID": "research/AI-opt/index.html",
-    "href": "research/AI-opt/index.html",
-    "title": "AI for Optimization",
+    "objectID": "research/Metaheuristics/index.html",
+    "href": "research/Metaheuristics/index.html",
+    "title": "Metaheuristics",
     "section": "",
-    "text": "同種の最適化問題を繰り返し解く場面では，過去の求解経験から得られる知識を次の求解に活かすことができます．機械学習を最適化アルゴリズムに組み込むことで，探索の初期化や分枝・近傍の選択を学習し，求解の高速化と解の質の向上を図ります．\n当研究室では，学習と最適化を組み合わせた枠組みの設計と，その解釈可能性の確保に取り組んでいます．\nWhen problems of the same type are solved repeatedly, knowledge from past runs can inform the next one. Embedding machine learning in optimization algorithms lets the solver learn how to initialize the search and how to select branches or neighborhoods, improving both speed and solution quality.\nWe design frameworks that combine learning with optimization, and work to keep the resulting decisions interpretable."
+    "text": "組合せ最適化問題の多くはNP困難であり，厳密解法では現実的な時間で解くことができません．メタヒューリスティクスは，最適性の保証と引き換えに，大規模な問題に対して良質な解を短時間で求めるための近似解法の総称です．\n当研究室では，群知能（粒子群最適化，蟻コロニー最適化など）や進化計算を対象に，探索の多様化と集中化のバランス，問題構造を利用した近傍設計，パラメータの自動調整などに取り組んでいます．\nMany combinatorial optimization problems are NP-hard, so exact methods cannot solve realistic instances in reasonable time. Metaheuristics trade the guarantee of optimality for the ability to find good solutions to large problems quickly.\nWe work on swarm intelligence (particle swarm optimization, ant colony optimization) and evolutionary computation, focusing on the balance between diversification and intensification, neighborhood designs that exploit problem structure, and automatic parameter tuning."
   },
   {
-    "objectID": "people.html",
-    "href": "people.html",
-    "title": "People",
+    "objectID": "research.html",
+    "href": "research.html",
+    "title": "Research",
     "section": "",
-    "text": "劉 子昂 LIU Ziang 准教授 | Associate Professor\n\n Personal Page  Google Scholar  researchmap  Email"
+    "text": "AI for Optimization\n\n\n機械学習を最適化アルゴリズムに組み込み，求解の高速化と解の質の向上を目指します．\n\n\n\n\n\n\n\n\n\n\n\n\nMetaheuristics\n\n\n組合せ最適化問題に対する近似解法．群知能や進化計算を用いて，大規模な問題の良質な解を現実的な時間で求めます．\n\n\n\n\n\n\n\n\n\n\n\n\nReinforcement Learning\n\n\n不確実で動的な環境における逐次的な意思決定．強化学習を用いた制御・運用方策の設計に取り組みます．\n\n\n\n\n\n\n\n\n\n\n\n\nSupply Chain Management\n\n\n在庫・生産・物流を横断した意思決定支援．サプライチェーン全体の効率性と頑健性を高める手法を研究します．\n\n\n\n\n\n一致なし"
   },
   {
-    "objectID": "people.html#教員-faculty",
-    "href": "people.html#教員-faculty",
-    "title": "People",
+    "objectID": "news/2026-5-sci/index.html",
+    "href": "news/2026-5-sci/index.html",
+    "title": "SCI’26",
     "section": "",
-    "text": "劉 子昂 LIU Ziang 准教授 | Associate Professor\n\n Personal Page  Google Scholar  researchmap  Email"
+    "text": "5月24日〜26日に開催された第70回システム制御情報学会研究発表講演会（SCI’26）で，B4の藤井 千晴さんが「非線形コスト関数を考慮した在庫システムにおけるシミュレーション最適化手法の性能比較」と題して発表しました．\n\n講演ページ"
   },
   {
-    "objectID": "people.html#学生-students",
-    "href": "people.html#学生-students",
-    "title": "People",
-    "section": "学生 | Students",
-    "text": "学生 | Students\n\n\n\n\n\nM1 6名\n\n\n馬 秋寧Ma Qiuning\n\n王 逸天Wang Yitian\n\n余 俊諺Yu Junyan\n\n董 金果Dong Jinguo\n\n劉 潤野Liu Runye\n\n余 佳妮Yu Jiani\n\n\n\n\n\nB4 8名\n\n\n小川 知波Chinami Ogawa\n\n川上 利一朗Riichiro Kawakami\n\n鈴木 雅人Masato Suzuki\n\n高石 和輝Kazuki Takaishi\n\n竹内 栄貴Eiki Takeuchi\n\n藤井 千晴Chiharu Fujii\n\n藤牧 瑞輝Mizuki Fujimaki\n\n本田 渉Wataru Honda\n\n\n\n\n\nB3 7名\n\n\n岩本 慶太Keita Iwamoto\n\n胡 潤佳Hu Runjia\n\n小林 俊也Shunya Kobayashi\n\n施 俊丞Shi Juncheng\n\n張 又山Zhang Youshan\n\n三神 幸翔Yukito Mikami\n\n八谷 鷹Yo Yatagai\n\n\n\n\n\n一致なし"
-  },
-  {
-    "objectID": "people.html#過去に在籍したメンバー-former-members",
-    "href": "people.html#過去に在籍したメンバー-former-members",
-    "title": "People",
-    "section": "過去に在籍したメンバー | Former Members",
-    "text": "過去に在籍したメンバー | Former Members\n\n\n\n\n\n2025年度 学部 4名\n\n\n竹上 瑛貴\n\n久賀 菜千帆\n\n小槌 隆介\n\n佐藤 克海\n\n\n\n\n\n一致なし\n\n卒業生が取り組んだテーマは 学位論文 のページにまとめています．\nThe theses written by our graduates are listed on the Thesis page."
-  },
-  {
-    "objectID": "news/2026-3-graduation/index.html",
-    "href": "news/2026-3-graduation/index.html",
-    "title": "2025年度卒業式",
+    "objectID": "news/2026-11-rengo/index.html",
+    "href": "news/2026-11-rengo/index.html",
+    "title": "第69回自動制御連合講演会",
     "section": "",
-    "text": "2026年3月24日に卒業式が行われました．\n卒業生の皆さん，ご卒業おめでとうございます！これからのご活躍を心よりお祈り申し上げます．\n\nまた，佐藤さんが優秀論文賞を受賞されました．おめでとうございます！\n\n（写真は本人の許可を得て掲載しています）"
+    "text": "11月7日・8日に開催された第69回自動制御連合講演会で，M1の余 俊諺さんが「異面積設備レイアウト問題に対する寄与度に基づく遺伝的アルゴリズム」と題して発表しました．\n講演会プログラム"
   },
   {
-    "objectID": "news/2025-4-start/index.html",
-    "href": "news/2025-4-start/index.html",
-    "title": "知能システム研究室が発足しました!",
+    "objectID": "news.html",
+    "href": "news.html",
+    "title": "News",
     "section": "",
-    "text": "2025年4月1日，法政大学理工学部 知能システム研究室が発足しました．\n私たちの研究室は，人工知能，最適化，経営科学の分野で最先端の研究を行い，これらの技術を活用して社会に貢献することを目指しています．"
+    "text": "第69回自動制御連合講演会\n\n\n\n国内学会\n\n\n\n\n\n\n\n\n\n2026/11/07\n\n\n\n\n\n\n\n\n\n\n\n\nSCI’26\n\n\n\n国内学会\n\n\n\n\n\n\n\n\n\n2026/05/25\n\n\n\n\n\n\n\n\n\n\n\n\n2025年度卒業式\n\n\n\n卒業式\n\n受賞\n\n\n\n\n\n\n\n\n\n2026/03/24\n\n\n\n\n\n\n\n\n\n\n\n\n知能システム研究室が発足しました!\n\n\n\nお知らせ\n\n\n\n\n\n\n\n\n\n2025/04/01\n\n\n\n\n\n一致なし"
   },
   {
-    "objectID": "join/mext/index.html",
-    "href": "join/mext/index.html",
-    "title": "MEXT Scholarship",
+    "objectID": "join/m1/index.html",
+    "href": "join/m1/index.html",
+    "title": "大学院入試",
     "section": "",
-    "text": "The Japanese Government (MEXT) Scholarship supports international students who come to Japan for graduate study. Hosei University accepts MEXT scholars through two routes:\nThis lab belongs to the Graduate School of Science and Engineering, in the major Systems Engineering & Science (Management Sciences Track). You can join it in the Japanese-taught program or the English-taught IIST program."
+    "text": "法政大学理工学研究科の大学院入試は年2回（7月頃・2月頃）実施され，筆記試験と口述試験があります．\n入試の詳細については，以下をご確認ください．"
   },
   {
-    "objectID": "join/mext/index.html#which-route-applies-to-you",
-    "href": "join/mext/index.html#which-route-applies-to-you",
-    "title": "MEXT Scholarship",
-    "section": "Which route applies to you",
-    "text": "Which route applies to you\n\n\n\n\n\n\n\n\n\nEmbassy Recommendation\nUniversity Recommendation\n\n\n\n\nWho can apply\nApplicants screened by the Japanese embassy or consulate in their country\nStudents at one of Hosei’s overseas partner universities\n\n\nApplications open\nAround April\nAround November\n\n\nArrival in Japan\nApril or September of the following year\nSeptember of the following year\n\n\n\nIf your university is not a Hosei partner, the Embassy Recommendation is your only route."
+    "objectID": "join/m1/index.html#事前連絡",
+    "href": "join/m1/index.html#事前連絡",
+    "title": "大学院入試",
+    "section": "事前連絡",
+    "text": "事前連絡\n\n「理工学研究科 システム理工学専攻（経営システム系）」のお問い合わせフォームを送信してください．\n\n\n※法政大学の在学生は，劉へ直接ご連絡ください．"
   },
   {
-    "objectID": "join/mext/index.html#embassy-recommendation",
-    "href": "join/mext/index.html#embassy-recommendation",
-    "title": "MEXT Scholarship",
-    "section": "Embassy Recommendation",
-    "text": "Embassy Recommendation\n\nApply at the Japanese embassy or consulate in your country around April, and pass its primary screening (around June).\nRequest a Letter of Acceptance by email to mext@hosei.ac.jp by around 1 September (Japan time). Attach the application form as a Word file, your certificate of passing the primary screening, and copies of everything you submitted to the embassy. The review takes about a month and the university closes in mid-August, so apply early. You do not need to contact the professor first.\nTake the secondary screening by MEXT (around November). Results arrive between January and March."
+    "objectID": "join/m1/index.html#英語学位プログラム",
+    "href": "join/m1/index.html#英語学位プログラム",
+    "title": "大学院入試",
+    "section": "英語学位プログラム",
+    "text": "英語学位プログラム\nまた，法政大学の IIST では，英語のみで修了可能な大学院プログラム（9月入学）が提供されています．海外からの出願や英語での研究・学位取得を希望される方は，こちらのプログラムもご検討ください．"
   },
   {
-    "objectID": "join/mext/index.html#university-recommendation",
-    "href": "join/mext/index.html#university-recommendation",
-    "title": "MEXT Scholarship",
-    "section": "University Recommendation",
-    "text": "University Recommendation\nYour university announces the call around November, Hosei nominates candidates to MEXT in February, and results arrive around June. The partner list is on Hosei’s University Recommendation page. For questions about this route, ask the international office at your own university."
-  },
-  {
-    "objectID": "join/mext/index.html#official-information",
-    "href": "join/mext/index.html#official-information",
-    "title": "MEXT Scholarship",
-    "section": "Official information",
-    "text": "Official information\nDates change every year. Always check Hosei’s MEXT Scholarship pages and FAQ, or contact the Global Education Center at mext@hosei.ac.jp."
-  },
-  {
-    "objectID": "join/iist/index.html",
-    "href": "join/iist/index.html",
-    "title": "IIST English Program",
+    "objectID": "join/b3/index.html",
+    "href": "join/b3/index.html",
+    "title": "学部生のゼミ配属",
     "section": "",
-    "text": "The Institute of Integrated Science and Technology (IIST) at Hosei University offers English-taught graduate programs for both Master’s and Doctoral degrees.\nFor detailed information on the application procedures and requirements, please visit the admissions page."
-  },
-  {
-    "objectID": "join.html",
-    "href": "join.html",
-    "title": "Join Us",
-    "section": "",
-    "text": "進路に応じて，下のいずれかをご覧ください．研究室見学や個別のご相談は Contact からお願いします．\nChoose the route that applies to you. For lab visits and individual enquiries, see Contact.\n\n\n\n\n\n\n\n学部生のゼミ配属\n\n\n\n学部\n\n\n\n本学 経営システム工学科の学部生向け．ゼミの内容，教員紹介，配属の流れをまとめています．\n\n\n\n\n\n\n\n\n\n大学院入試\n\n\n\n大学院\n\n\n\n理工学研究科への進学を検討している方へ．入試日程（年2回）と，出願前の事前連絡の手順．\n\n\n\n\n\n\n\n\n\nIIST English Program\n\n\n\nInternational\n\n\n\nEnglish-taught Master’s and Doctoral programs at Hosei IIST, for international applicants.\n\n\n\n\n\n\n\n\n\nMEXT Scholarship\n\n\n\nInternational\n\n\n\nFor applicants to the Japanese Government (MEXT) Scholarship who wish to research in this lab: the two routes and how to apply.\n\n\n\n\n\n一致なし"
-  },
-  {
-    "objectID": "contact.html",
-    "href": "contact.html",
-    "title": "Contact",
-    "section": "",
-    "text": "研究室の見学，共同研究，取材などのご連絡は，下記のメールアドレスまでお願いします．大学院入試に関するご相談は Join Us のページもあわせてご覧ください．\nFor lab visits, research collaboration, and media enquiries, please write to the address below. Prospective graduate students should also see the Join Us page.\n liu@hosei.ac.jp"
-  },
-  {
-    "objectID": "contact.html#お問い合わせ-enquiries",
-    "href": "contact.html#お問い合わせ-enquiries",
-    "title": "Contact",
-    "section": "",
-    "text": "研究室の見学，共同研究，取材などのご連絡は，下記のメールアドレスまでお願いします．大学院入試に関するご相談は Join Us のページもあわせてご覧ください．\nFor lab visits, research collaboration, and media enquiries, please write to the address below. Prospective graduate students should also see the Join Us page.\n liu@hosei.ac.jp"
-  },
-  {
-    "objectID": "contact.html#アクセス-access",
-    "href": "contact.html#アクセス-access",
-    "title": "Contact",
-    "section": "アクセス | Access",
-    "text": "アクセス | Access\n知能システム研究室は，法政大学小金井キャンパスの西館5階にあります．\nThe Intelligent Systems Laboratory is on the 5th floor of the West Building (西館) on the Koganei Campus of Hosei University.\n\n\n教員室 | Faculty office\n\n西館 W5016\n\n実験室 | Laboratory\n\n西館 W5017\n\n住所 | Address\n\n〒184-8584 東京都小金井市梶野町3-7-2\n3-7-2 Kajino, Koganei, Tokyo 184-8584, Japan\n\n所属 | Department\n\n法政大学 理工学部 経営システム工学科\nDepartment of Industrial and Systems Engineering,\nFaculty of Science and Engineering, Hosei University"
-  },
-  {
-    "objectID": "contact.html#地図-map",
-    "href": "contact.html#地図-map",
-    "title": "Contact",
-    "section": "地図 | Map",
-    "text": "地図 | Map"
-  },
-  {
-    "objectID": "conferences.html",
-    "href": "conferences.html",
-    "title": "Conference Deadlines",
-    "section": "",
-    "text": "Submission deadlines of major international conferences in our research areas: reinforcement learning, metaheuristics, and AI for optimization. All times are converted to Japan Standard Time (JST). Deadlines are often extended or changed, so always confirm them on the conference’s official site before submitting."
-  },
-  {
-    "objectID": "conferences.html#sources",
-    "href": "conferences.html#sources",
-    "title": "Conference Deadlines",
-    "section": "Sources",
-    "text": "Sources\nRanks are from the CORE rankings and the 2026 edition of the CCF (China Computer Federation) list of recommended conferences. Deadlines and other details are based on ccfddl (MIT License); upcoming deadlines have also been checked against the official sites.\nA few conferences in scheduling, production management and simulation (ISS, IEEE CASE, IEEE IEEM, APMS, WSC) are not covered by ccfddl or the CCF list. They were added by hand from their official sites and are shown without a rank."
+    "text": "2026年度のゼミ配属は終了しました．"
   },
   {
     "objectID": "index.html",
@@ -189,73 +112,192 @@
     "text": "News\n\n\n\n\n\n\n\n\n\n\n第69回自動制御連合講演会\n\n\n\n国内学会\n\n\n\n\n\n\n\n\n\n2026/11/07\n\n\n\n\n\n\n\n\n\n\n\n\nSCI’26\n\n\n\n国内学会\n\n\n\n\n\n\n\n\n\n2026/05/25\n\n\n\n\n\n\n\n\n\n\n\n\n2025年度卒業式\n\n\n\n卒業式\n\n受賞\n\n\n\n\n\n\n\n\n\n2026/03/24\n\n\n\n\n\n一致なし\n\nSee All News →"
   },
   {
-    "objectID": "join/b3/index.html",
-    "href": "join/b3/index.html",
-    "title": "学部生のゼミ配属",
+    "objectID": "conferences.html",
+    "href": "conferences.html",
+    "title": "Conference Deadlines",
     "section": "",
-    "text": "2026年度のゼミ配属は終了しました．"
+    "text": "Submission deadlines of major international conferences in our research areas: reinforcement learning, metaheuristics, and AI for optimization. All times are converted to Japan Standard Time (JST). Deadlines are often extended or changed, so always confirm them on the conference’s official site before submitting."
   },
   {
-    "objectID": "join/m1/index.html",
-    "href": "join/m1/index.html",
-    "title": "大学院入試",
+    "objectID": "conferences.html#sources",
+    "href": "conferences.html#sources",
+    "title": "Conference Deadlines",
+    "section": "Sources",
+    "text": "Sources\nRanks are from the CORE rankings and the 2026 edition of the CCF (China Computer Federation) list of recommended conferences. Deadlines and other details are based on ccfddl (MIT License); upcoming deadlines have also been checked against the official sites.\nA few conferences in scheduling, production management and simulation (ISS, IEEE CASE, IEEE IEEM, APMS, WSC, ISFA) are not covered by ccfddl or the CCF list. They were added by hand from their official sites and are shown without a rank."
+  },
+  {
+    "objectID": "affiliation.html",
+    "href": "affiliation.html",
+    "title": "所属表記 | Affiliation",
     "section": "",
-    "text": "法政大学理工学研究科の大学院入試は年2回（7月頃・2月頃）実施され，筆記試験と口述試験があります．\n入試の詳細については，以下をご確認ください．"
+    "text": "論文や学会発表の著者情報に書く住所と所属の表記です．各ブロック右上のボタンでコピーできます．\nThe address and affiliation to use in the author block of papers and conference presentations. Each block has a copy button at its top right."
   },
   {
-    "objectID": "join/m1/index.html#事前連絡",
-    "href": "join/m1/index.html#事前連絡",
-    "title": "大学院入試",
-    "section": "事前連絡",
-    "text": "事前連絡\n\n「理工学研究科 システム理工学専攻（経営システム系）」のお問い合わせフォームを送信してください．\n\n\n※法政大学の在学生は，劉へ直接ご連絡ください．"
+    "objectID": "affiliation.html#住所-address",
+    "href": "affiliation.html#住所-address",
+    "title": "所属表記 | Affiliation",
+    "section": "住所 | Address",
+    "text": "住所 | Address\n\n日本語\n法政大学 理工学部 経営システム工学科\n〒184-8584 東京都小金井市梶野町3-7-2\n\n\nEnglish\nDepartment of Industrial and Systems Engineering,\nFaculty of Science and Engineering, Hosei University,\n3-7-2 Kajino-cho, Koganei-shi, Tokyo 184-8584, Japan\n\n\nEnglish (short)\nHosei University, Tokyo 184-8584, Japan"
   },
   {
-    "objectID": "join/m1/index.html#英語学位プログラム",
-    "href": "join/m1/index.html#英語学位プログラム",
-    "title": "大学院入試",
-    "section": "英語学位プログラム",
-    "text": "英語学位プログラム\nまた，法政大学の IIST では，英語のみで修了可能な大学院プログラム（9月入学）が提供されています．海外からの出願や英語での研究・学位取得を希望される方は，こちらのプログラムもご検討ください．"
+    "objectID": "affiliation.html#所属-affiliation",
+    "href": "affiliation.html#所属-affiliation",
+    "title": "所属表記 | Affiliation",
+    "section": "所属 | Affiliation",
+    "text": "所属 | Affiliation\n\n学部 | Undergraduate\n法政大学 理工学部 経営システム工学科\nDepartment of Industrial and Systems Engineering, Faculty of Science and Engineering, Hosei University\n\n\n修士課程・博士後期課程 | Master’s and Doctoral Programs\n法政大学 理工学研究科 システム理工学専攻（経営システム系）\nGraduate School of Science and Engineering, Hosei University\n\n\nIIST プログラム | IIST Program\n\nSystems Engineering and Science (Management Science Track), Institute of Integrated Science and Technology, Hosei University"
   },
   {
-    "objectID": "news.html",
-    "href": "news.html",
-    "title": "News",
+    "objectID": "contact.html",
+    "href": "contact.html",
+    "title": "Contact",
     "section": "",
-    "text": "第69回自動制御連合講演会\n\n\n\n国内学会\n\n\n\n\n\n\n\n\n\n2026/11/07\n\n\n\n\n\n\n\n\n\n\n\n\nSCI’26\n\n\n\n国内学会\n\n\n\n\n\n\n\n\n\n2026/05/25\n\n\n\n\n\n\n\n\n\n\n\n\n2025年度卒業式\n\n\n\n卒業式\n\n受賞\n\n\n\n\n\n\n\n\n\n2026/03/24\n\n\n\n\n\n\n\n\n\n\n\n\n知能システム研究室が発足しました!\n\n\n\nお知らせ\n\n\n\n\n\n\n\n\n\n2025/04/01\n\n\n\n\n\n一致なし"
+    "text": "研究室の見学，共同研究，取材などのご連絡は，下記のメールアドレスまでお願いします．大学院入試に関するご相談は Join Us のページもあわせてご覧ください．\nFor lab visits, research collaboration, and media enquiries, please write to the address below. Prospective graduate students should also see the Join Us page.\n liu@hosei.ac.jp"
   },
   {
-    "objectID": "news/2026-11-rengo/index.html",
-    "href": "news/2026-11-rengo/index.html",
-    "title": "第69回自動制御連合講演会",
+    "objectID": "contact.html#お問い合わせ-enquiries",
+    "href": "contact.html#お問い合わせ-enquiries",
+    "title": "Contact",
     "section": "",
-    "text": "11月7日・8日に開催された第69回自動制御連合講演会で，M1の余 俊諺さんが「異面積設備レイアウト問題に対する寄与度に基づく遺伝的アルゴリズム」と題して発表しました．\n講演会プログラム"
+    "text": "研究室の見学，共同研究，取材などのご連絡は，下記のメールアドレスまでお願いします．大学院入試に関するご相談は Join Us のページもあわせてご覧ください．\nFor lab visits, research collaboration, and media enquiries, please write to the address below. Prospective graduate students should also see the Join Us page.\n liu@hosei.ac.jp"
   },
   {
-    "objectID": "news/2026-5-sci/index.html",
-    "href": "news/2026-5-sci/index.html",
-    "title": "SCI’26",
-    "section": "",
-    "text": "5月24日〜26日に開催された第70回システム制御情報学会研究発表講演会（SCI’26）で，B4の藤井 千晴さんが「非線形コスト関数を考慮した在庫システムにおけるシミュレーション最適化手法の性能比較」と題して発表しました．\n\n講演ページ"
+    "objectID": "contact.html#アクセス-access",
+    "href": "contact.html#アクセス-access",
+    "title": "Contact",
+    "section": "アクセス | Access",
+    "text": "アクセス | Access\n知能システム研究室は，法政大学小金井キャンパスの西館5階にあります．\nThe Intelligent Systems Laboratory is on the 5th floor of the West Building (西館) on the Koganei Campus of Hosei University.\n\n\n教員室 | Faculty office\n\n西館 W5016\n\n実験室 | Laboratory\n\n西館 W5017\n\n住所 | Address\n\n〒184-8584 東京都小金井市梶野町3-7-2\n3-7-2 Kajino-cho, Koganei-shi, Tokyo 184-8584, Japan\n\n所属 | Department\n\n法政大学 理工学部 経営システム工学科\nDepartment of Industrial and Systems Engineering,\nFaculty of Science and Engineering, Hosei University"
   },
   {
-    "objectID": "research.html",
-    "href": "research.html",
-    "title": "Research",
-    "section": "",
-    "text": "AI for Optimization\n\n\n機械学習を最適化アルゴリズムに組み込み，求解の高速化と解の質の向上を目指します．\n\n\n\n\n\n\n\n\n\n\n\n\nMetaheuristics\n\n\n組合せ最適化問題に対する近似解法．群知能や進化計算を用いて，大規模な問題の良質な解を現実的な時間で求めます．\n\n\n\n\n\n\n\n\n\n\n\n\nReinforcement Learning\n\n\n不確実で動的な環境における逐次的な意思決定．強化学習を用いた制御・運用方策の設計に取り組みます．\n\n\n\n\n\n\n\n\n\n\n\n\nSupply Chain Management\n\n\n在庫・生産・物流を横断した意思決定支援．サプライチェーン全体の効率性と頑健性を高める手法を研究します．\n\n\n\n\n\n一致なし\n\n関連する国際会議の投稿締切は Conference Deadlines にまとめています．\nSubmission deadlines of related international conferences are listed on the Conference Deadlines page."
+    "objectID": "contact.html#地図-map",
+    "href": "contact.html#地図-map",
+    "title": "Contact",
+    "section": "地図 | Map",
+    "text": "地図 | Map"
   },
   {
-    "objectID": "research/Metaheuristics/index.html",
-    "href": "research/Metaheuristics/index.html",
-    "title": "Metaheuristics",
+    "objectID": "join.html",
+    "href": "join.html",
+    "title": "Join Us",
     "section": "",
-    "text": "組合せ最適化問題の多くはNP困難であり，厳密解法では現実的な時間で解くことができません．メタヒューリスティクスは，最適性の保証と引き換えに，大規模な問題に対して良質な解を短時間で求めるための近似解法の総称です．\n当研究室では，群知能（粒子群最適化，蟻コロニー最適化など）や進化計算を対象に，探索の多様化と集中化のバランス，問題構造を利用した近傍設計，パラメータの自動調整などに取り組んでいます．\nMany combinatorial optimization problems are NP-hard, so exact methods cannot solve realistic instances in reasonable time. Metaheuristics trade the guarantee of optimality for the ability to find good solutions to large problems quickly.\nWe work on swarm intelligence (particle swarm optimization, ant colony optimization) and evolutionary computation, focusing on the balance between diversification and intensification, neighborhood designs that exploit problem structure, and automatic parameter tuning."
+    "text": "進路に応じて，下のいずれかをご覧ください．研究室見学や個別のご相談は Contact からお願いします．\nChoose the route that applies to you. For lab visits and individual enquiries, see Contact.\n\n\n\n\n\n\n\n学部生のゼミ配属\n\n\n\n学部\n\n\n\n本学 経営システム工学科の学部生向け．ゼミの内容，教員紹介，配属の流れをまとめています．\n\n\n\n\n\n\n\n\n\n大学院入試\n\n\n\n大学院\n\n\n\n理工学研究科への進学を検討している方へ．入試日程（年2回）と，出願前の事前連絡の手順．\n\n\n\n\n\n\n\n\n\nIIST English Program\n\n\n\nInternational\n\n\n\nEnglish-taught Master’s and Doctoral programs at Hosei IIST, for international applicants.\n\n\n\n\n\n\n\n\n\nMEXT Scholarship\n\n\n\nInternational\n\n\n\nFor applicants to the Japanese Government (MEXT) Scholarship who wish to research in this lab: the two routes and how to apply.\n\n\n\n\n\n一致なし"
   },
   {
-    "objectID": "research/SCM/index.html",
-    "href": "research/SCM/index.html",
-    "title": "Supply Chain Management",
+    "objectID": "join/iist/index.html",
+    "href": "join/iist/index.html",
+    "title": "IIST English Program",
     "section": "",
-    "text": "サプライチェーンでは，調達・生産・在庫・輸送の意思決定が互いに影響し合うため，個別に最適化しても全体として良い結果が得られるとは限りません．需要の不確実性や供給の途絶に対する頑健性も同時に考慮する必要があります．\n当研究室では，多期間・多目的の数理計画モデルやシミュレーションを用いて，サプライチェーン全体を対象とした意思決定支援手法を研究しています．\nIn a supply chain, decisions about procurement, production, inventory and transportation interact with one another, so optimizing each in isolation does not necessarily produce a good outcome overall. Robustness against demand uncertainty and supply disruption has to be considered at the same time.\nWe study decision-support methods for the supply chain as a whole, using multi-period, multi-objective mathematical programming models and simulation."
+    "text": "The Institute of Integrated Science and Technology (IIST) at Hosei University offers English-taught graduate programs for both Master’s and Doctoral degrees.\nFor detailed information on the application procedures and requirements, please visit the admissions page."
+  },
+  {
+    "objectID": "join/mext/index.html",
+    "href": "join/mext/index.html",
+    "title": "MEXT Scholarship",
+    "section": "",
+    "text": "The Japanese Government (MEXT) Scholarship supports international students who come to Japan for graduate study. Hosei University accepts MEXT scholars through two routes:\nThis lab belongs to the Graduate School of Science and Engineering, in the major Systems Engineering and Science (Management Science Track). You can join it in the Japanese-taught program or the English-taught IIST program."
+  },
+  {
+    "objectID": "join/mext/index.html#which-route-applies-to-you",
+    "href": "join/mext/index.html#which-route-applies-to-you",
+    "title": "MEXT Scholarship",
+    "section": "Which route applies to you",
+    "text": "Which route applies to you\n\n\n\n\n\n\n\n\n\nEmbassy Recommendation\nUniversity Recommendation\n\n\n\n\nWho can apply\nApplicants screened by the Japanese embassy or consulate in their country\nStudents at one of Hosei’s overseas partner universities\n\n\nApplications open\nAround April\nAround November\n\n\nArrival in Japan\nApril or September of the following year\nSeptember of the following year\n\n\n\nIf your university is not a Hosei partner, the Embassy Recommendation is your only route."
+  },
+  {
+    "objectID": "join/mext/index.html#embassy-recommendation",
+    "href": "join/mext/index.html#embassy-recommendation",
+    "title": "MEXT Scholarship",
+    "section": "Embassy Recommendation",
+    "text": "Embassy Recommendation\n\nApply at the Japanese embassy or consulate in your country around April, and pass its primary screening (around June).\nRequest a Letter of Acceptance by email to mext@hosei.ac.jp by around 1 September (Japan time). Attach the application form as a Word file, your certificate of passing the primary screening, and copies of everything you submitted to the embassy. The review takes about a month and the university closes in mid-August, so apply early. You do not need to contact the professor first.\nTake the secondary screening by MEXT (around November). Results arrive between January and March."
+  },
+  {
+    "objectID": "join/mext/index.html#university-recommendation",
+    "href": "join/mext/index.html#university-recommendation",
+    "title": "MEXT Scholarship",
+    "section": "University Recommendation",
+    "text": "University Recommendation\nYour university announces the call around November, Hosei nominates candidates to MEXT in February, and results arrive around June. The partner list is on Hosei’s University Recommendation page. For questions about this route, ask the international office at your own university."
+  },
+  {
+    "objectID": "join/mext/index.html#official-information",
+    "href": "join/mext/index.html#official-information",
+    "title": "MEXT Scholarship",
+    "section": "Official information",
+    "text": "Official information\nDates change every year. Always check Hosei’s MEXT Scholarship pages and FAQ, or contact the Global Education Center at mext@hosei.ac.jp."
+  },
+  {
+    "objectID": "news/2025-4-start/index.html",
+    "href": "news/2025-4-start/index.html",
+    "title": "知能システム研究室が発足しました!",
+    "section": "",
+    "text": "2025年4月1日，法政大学理工学部 知能システム研究室が発足しました．\n私たちの研究室は，人工知能，最適化，経営科学の分野で最先端の研究を行い，これらの技術を活用して社会に貢献することを目指しています．"
+  },
+  {
+    "objectID": "news/2026-3-graduation/index.html",
+    "href": "news/2026-3-graduation/index.html",
+    "title": "2025年度卒業式",
+    "section": "",
+    "text": "2026年3月24日に卒業式が行われました．\n卒業生の皆さん，ご卒業おめでとうございます！これからのご活躍を心よりお祈り申し上げます．\n\nまた，佐藤さんが優秀論文賞を受賞されました．おめでとうございます！\n\n（写真は本人の許可を得て掲載しています）"
+  },
+  {
+    "objectID": "people.html",
+    "href": "people.html",
+    "title": "People",
+    "section": "",
+    "text": "劉 子昂 LIU Ziang 准教授 | Associate Professor\n\n Personal Page  Google Scholar  researchmap  Email"
+  },
+  {
+    "objectID": "people.html#教員-faculty",
+    "href": "people.html#教員-faculty",
+    "title": "People",
+    "section": "",
+    "text": "劉 子昂 LIU Ziang 准教授 | Associate Professor\n\n Personal Page  Google Scholar  researchmap  Email"
+  },
+  {
+    "objectID": "people.html#学生-students",
+    "href": "people.html#学生-students",
+    "title": "People",
+    "section": "学生 | Students",
+    "text": "学生 | Students\n\n\n\n\n\nM1 6名\n\n\n馬 秋寧Ma Qiuning\n\n王 逸天Wang Yitian\n\n余 俊諺Yu Junyan\n\n董 金果Dong Jinguo\n\n劉 潤野Liu Runye\n\n余 佳妮Yu Jiani\n\n\n\n\n\nB4 8名\n\n\n小川 知波Chinami Ogawa\n\n川上 利一朗Riichiro Kawakami\n\n鈴木 雅人Masato Suzuki\n\n高石 和輝Kazuki Takaishi\n\n竹内 栄貴Eiki Takeuchi\n\n藤井 千晴Chiharu Fujii\n\n藤牧 瑞輝Mizuki Fujimaki\n\n本田 渉Wataru Honda\n\n\n\n\n\nB3 7名\n\n\n岩本 慶太Keita Iwamoto\n\n胡 潤佳Hu Runjia\n\n小林 俊也Shunya Kobayashi\n\n施 俊丞Shi Juncheng\n\n張 又山Zhang Youshan\n\n三神 幸翔Yukito Mikami\n\n八谷 鷹Yo Yatagai\n\n\n\n\n\n一致なし"
+  },
+  {
+    "objectID": "people.html#過去に在籍したメンバー-former-members",
+    "href": "people.html#過去に在籍したメンバー-former-members",
+    "title": "People",
+    "section": "過去に在籍したメンバー | Former Members",
+    "text": "過去に在籍したメンバー | Former Members\n\n\n\n\n\n2025年度 学部 4名\n\n\n竹上 瑛貴\n\n久賀 菜千帆\n\n小槌 隆介\n\n佐藤 克海\n\n\n\n\n\n一致なし"
+  },
+  {
+    "objectID": "research/AI-opt/index.html",
+    "href": "research/AI-opt/index.html",
+    "title": "AI for Optimization",
+    "section": "",
+    "text": "同種の最適化問題を繰り返し解く場面では，過去の求解経験から得られる知識を次の求解に活かすことができます．機械学習を最適化アルゴリズムに組み込むことで，探索の初期化や分枝・近傍の選択を学習し，求解の高速化と解の質の向上を図ります．\n当研究室では，学習と最適化を組み合わせた枠組みの設計と，その解釈可能性の確保に取り組んでいます．\nWhen problems of the same type are solved repeatedly, knowledge from past runs can inform the next one. Embedding machine learning in optimization algorithms lets the solver learn how to initialize the search and how to select branches or neighborhoods, improving both speed and solution quality.\nWe design frameworks that combine learning with optimization, and work to keep the resulting decisions interpretable."
+  },
+  {
+    "objectID": "research/RL/index.html",
+    "href": "research/RL/index.html",
+    "title": "Reinforcement Learning",
+    "section": "",
+    "text": "需要や環境が時間とともに変化する状況では，一度きりの最適化ではなく，状態に応じて意思決定を繰り返す必要があります．強化学習は，環境との相互作用を通じてこのような逐次的意思決定の方策を獲得する枠組みです．\n当研究室では，在庫管理や交通信号制御などを対象に，深層強化学習を用いた方策の設計と，その挙動の解釈に取り組んでいます．\nWhen demand and the environment change over time, a single one-shot optimization is not enough: decisions have to be made repeatedly in response to the current state. Reinforcement learning acquires policies for such sequential decision-making through interaction with the environment.\nWe apply deep reinforcement learning to problems such as inventory management and traffic signal control, and study how to interpret the behavior of the learned policies."
+  },
+  {
+    "objectID": "resources.html",
+    "href": "resources.html",
+    "title": "Resources",
+    "section": "",
+    "text": "研究室メンバーが論文・学会発表・学位論文の準備に使う資料をまとめています．\nMaterials that lab members use when preparing papers, presentations and theses."
+  },
+  {
+    "objectID": "resources.html#論文学会発表-papers-and-presentations",
+    "href": "resources.html#論文学会発表-papers-and-presentations",
+    "title": "Resources",
+    "section": "論文・学会発表 | Papers and Presentations",
+    "text": "論文・学会発表 | Papers and Presentations\n\n所属表記 | Affiliation\n論文・学会発表の著者情報に書く住所と所属の表記．\nThe address and affiliation to use in the author block of papers and presentations.\n学会締切 | Conference Deadlines\n研究分野の主要な国際会議の投稿締切（日本時間）．\nSubmission deadlines of major international conferences in our research areas, in JST."
+  },
+  {
+    "objectID": "resources.html#学位論文-theses",
+    "href": "resources.html#学位論文-theses",
+    "title": "Resources",
+    "section": "学位論文 | Theses",
+    "text": "学位論文 | Theses\n\n\n学位論文テンプレート | Thesis Template 準備中\n学位論文の LaTeX テンプレート（Overleaf）．\nLaTeX template for theses, on Overleaf. Coming soon.\nこれまでの学位論文 | Past Theses\n研究室でこれまでに書かれた学位論文の一覧．\nTitles of theses written in the lab so far (in Japanese)."
   }
 ]

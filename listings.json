@@ -1,28 +1,11 @@
 [
   {
-    "listing": "/people.html",
-    "items": []
-  },
-  {
-    "listing": "/join.html",
+    "listing": "/research.html",
     "items": [
-      "/join/b3/index.html",
-      "/join/m1/index.html",
-      "/join/iist/index.html",
-      "/join/mext/index.html"
-    ]
-  },
-  {
-    "listing": "/conferences.html",
-    "items": []
-  },
-  {
-    "listing": "/index.html",
-    "items": [
-      "/news/2026-11-rengo/index.html",
-      "/news/2026-5-sci/index.html",
-      "/news/2026-3-graduation/index.html",
-      "/news/2025-4-start/index.html"
+      "/research/AI-opt/index.html",
+      "/research/Metaheuristics/index.html",
+      "/research/RL/index.html",
+      "/research/SCM/index.html"
     ]
   },
   {
@@ -35,12 +18,29 @@
     ]
   },
   {
-    "listing": "/research.html",
+    "listing": "/index.html",
     "items": [
-      "/research/AI-opt/index.html",
-      "/research/Metaheuristics/index.html",
-      "/research/RL/index.html",
-      "/research/SCM/index.html"
+      "/news/2026-11-rengo/index.html",
+      "/news/2026-5-sci/index.html",
+      "/news/2026-3-graduation/index.html",
+      "/news/2025-4-start/index.html"
     ]
+  },
+  {
+    "listing": "/conferences.html",
+    "items": []
+  },
+  {
+    "listing": "/join.html",
+    "items": [
+      "/join/b3/index.html",
+      "/join/m1/index.html",
+      "/join/iist/index.html",
+      "/join/mext/index.html"
+    ]
+  },
+  {
+    "listing": "/people.html",
+    "items": []
   }
 ]
