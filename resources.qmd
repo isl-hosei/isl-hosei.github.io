@@ -13,6 +13,26 @@ Linked from the footer's Quick Links. -->
 
 Materials that lab members use when preparing papers, presentations and theses.
 
+## 学位論文
+
+<!-- Japanese only, unlike the rest of this page: theses are written in
+Japanese, so everyone who needs this section reads Japanese.
+Overleaf links here must be read-only share links, never edit links: an
+edit link on a public page lets anyone change the master copy. The projects
+hold placeholder text only, nothing taken from a student's thesis. -->
+
+- **[卒業論文テンプレート](https://ja.overleaf.com/project/6aec3150783f788644bd978c/share#d5cb8e770db73369183f0591d5da7fcd145fb05cd5225d29)**\
+  卒業論文の LaTeX テンプレート（Overleaf）．
+
+- **[論文概要テンプレート](https://ja.overleaf.com/project/691a86c565b12f6e49881ece/share#b47d52079e05ed6599670e0704073c2cee4e625679218360)**\
+  論文概要の LaTeX テンプレート（Overleaf）．
+
+- **[卒論審査会スライドテンプレート](https://ja.overleaf.com/project/6b0fea91e644f12fe5409889/share#9ac77e971e18e4ae57ff3bba9300be47574d81249948874f)**\
+  卒論審査会の発表スライドの LaTeX テンプレート（Overleaf）．
+
+- **[これまでの学位論文](thesis.qmd)**\
+  研究室でこれまでに書かれた学位論文の一覧．
+
 ## 論文・学会発表 | Papers and Presentations
 
 - **[所属表記 | Affiliation](affiliation.qmd)**\
@@ -23,20 +43,4 @@ Materials that lab members use when preparing papers, presentations and theses.
   研究分野の主要な国際会議の投稿締切（日本時間）．\
   Submission deadlines of major international conferences in our research areas, in JST.
 
-## 学位論文 | Theses
 
-<!-- TODO: Overleaf link. When it arrives, make the bold title a link and drop
-the chip. Use the read-only share link, never the edit link: an edit link on a
-public page lets anyone change the master copy. Share a clean project with
-placeholder text only, nothing taken from a student's thesis. Then add one line
-on how to start: "Menu → Copy Project" for a read-only link, "Open as Template"
-if it goes to the Overleaf Gallery instead. Also add テンプレート to the
-pointer at the foot of thesis.qmd. -->
-
-- **学位論文テンプレート | Thesis Template** <span class="chip">準備中</span>\
-  学位論文の LaTeX テンプレート（Overleaf）．\
-  LaTeX template for theses, on Overleaf. Coming soon.
-
-- **[これまでの学位論文 | Past Theses](thesis.qmd)**\
-  研究室でこれまでに書かれた学位論文の一覧．\
-  Titles of theses written in the lab so far (in Japanese).
