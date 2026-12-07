@@ -12,7 +12,7 @@ The Japanese Government (MEXT) Scholarship supports international students who c
 - Embassy Recommendation
 - University Recommendation
 
-This lab belongs to the **Graduate School of Science and Engineering**, in the major **Systems Engineering & Science (Management Sciences Track)**. You can join it in the Japanese-taught program or the English-taught [IIST](../iist/index.qmd) program.
+This lab belongs to the **Graduate School of Science and Engineering**, in the major **Systems Engineering and Science (Management Science Track)**. You can join it in the Japanese-taught program or the English-taught [IIST](../iist/index.qmd) program.
 
 ## Which route applies to you
 

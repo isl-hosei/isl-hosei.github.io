@@ -38,6 +38,9 @@
 # IEEE IEEM，APMS，WSC の 5 件．日程・締切は各公式サイトで確認した（APMS 2027 は
 # まだ CFP 未発表のため締切 TBD）．CORE ランクは公式ポータルが自動取得を拒否する
 # ため未確認で，載せていない．
+#
+# 2026-12-06 に ISFA を手で追加．2026 年版（岡山）の公式サイトで日程・締切を確認
+# した（締切は延長後の日付）．隔年開催で，2028 年版はまだ発表されていない．
 
 # --- 機械学習・AI -------------------------------------------------------------
 
@@ -382,3 +385,16 @@
   deadlines:
     - comment: Contributed papers
       paper: "2026-04-12"
+
+- name: ISFA
+  full: International Symposium on Flexible Automation
+  field: Industrial & systems engineering
+  year: 2026
+  link: https://isopt.is.ritsumei.ac.jp/isfa2026/
+  dates: July 19-23, 2026
+  place: Okayama, Japan
+  timezone: AoE
+  note: Held every two years (even years), alternating between Japan and the USA. Deadline time not confirmed; AoE assumed
+  deadlines:
+    - comment: Long / short paper (extended from February 12)
+      paper: "2026-03-26"

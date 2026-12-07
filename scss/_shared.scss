@@ -108,6 +108,13 @@ a {
   }
 }
 
+// Litera sets every link to 400, so `**[title](url)**` came out at body
+// weight. A link inside bold text keeps the bold (entry titles on resources.qmd).
+strong a,
+b a {
+  font-weight: inherit;
+}
+
 // --- Home hero -------------------------------------------------------
 // Typographic hero laid out on the page background — deliberately not a dark
 // banner. The old one was the only heavily decorated block on an otherwise

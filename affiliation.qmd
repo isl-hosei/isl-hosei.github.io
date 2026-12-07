@@ -1,0 +1,73 @@
+---
+title: "所属表記 | Affiliation"
+description: "論文・学会発表の著者情報に書く住所と所属の表記．Address and affiliation strings for papers."
+title-block-banner: true
+# Copying is the whole point of this page, so the copy button is always shown
+# instead of only on hover (it would never appear on touch screens otherwise).
+code-copy: true
+---
+
+論文や学会発表の著者情報に書く住所と所属の表記です．各ブロック右上のボタンでコピーできます．
+
+The address and affiliation to use in the author block of papers and conference presentations. Each block has a copy button at its top right.
+
+<!-- Each string sits in its own code block so that one click copies exactly
+one string. The fences say `default` because a bare ``` renders as a plain
+<pre> with no copy button (Quarto 1.11); `text` and `plaintext` do the same.
+Code blocks also mean that the 全角「，」rule in STYLE.md does not touch the
+English (code blocks are exempt). Keep the address in step with contact.qmd
+and footer.html. -->
+
+## 住所 | Address
+
+### 日本語
+
+```default
+法政大学 理工学部 経営システム工学科
+〒184-8584 東京都小金井市梶野町3-7-2
+```
+
+### English
+
+```default
+Department of Industrial and Systems Engineering,
+Faculty of Science and Engineering, Hosei University,
+3-7-2 Kajino-cho, Koganei-shi, Tokyo 184-8584, Japan
+```
+
+### English (short)
+
+```default
+Hosei University, Tokyo 184-8584, Japan
+```
+
+## 所属 | Affiliation
+
+### 学部 | Undergraduate
+
+```default
+法政大学 理工学部 経営システム工学科
+```
+
+```default
+Department of Industrial and Systems Engineering, Faculty of Science and Engineering, Hosei University
+```
+
+### 修士課程・博士後期課程 | Master's and Doctoral Programs
+
+```default
+法政大学 理工学研究科 システム理工学専攻（経営システム系）
+```
+
+```default
+Graduate School of Science and Engineering, Hosei University
+```
+
+### IIST プログラム | IIST Program
+
+<!-- Track name as written on https://iist.hosei.ac.jp/faculties/ —
+singular "Science". The other track is "Advanced Sciences", plural. -->
+
+```default
+Systems Engineering and Science (Management Science Track), Institute of Integrated Science and Technology, Hosei University
+```

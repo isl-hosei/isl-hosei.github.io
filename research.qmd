@@ -16,7 +16,3 @@ listing:
 
 :::{#research}
 :::
-
-関連する国際会議の投稿締切は [Conference Deadlines](conferences.qmd) にまとめています．
-
-Submission deadlines of related international conferences are listed on the [Conference Deadlines](conferences.qmd) page.

@@ -37,7 +37,7 @@
 
 | 層 | ページ | 言語 |
 |---|---|---|
-| ① 全体向け | `index`，`research/*`，`people`，`contact` | **日英併記** |
+| ① 全体向け | `index`，`research/*`，`people`，`contact`，`affiliation`，`resources` | **日英併記** |
 | ② 日本語話者向け | `join/b3`，`join/m1`，`thesis`，`lab`，`blog/*`，`news/*` | 日本語のみ |
 | ③ 海外向け | `join/iist`，`join/mext`，`conferences` | 英語のみ |
 
